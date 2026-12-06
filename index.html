@@ -4,117 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101418">
-<title>Match Can Referee</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Match Can</title>
 <style>
 :root{--bg:#101418;--card:#1b222a;--fg:#eef2f6;--mut:#8fa0b0;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5d5d;--acc:#4da3ff}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px)}
-main{max-width:640px;margin:0 auto}
-h1{font-size:18px;margin:12px 0 8px}
-.tabs{display:flex;gap:8px;margin-bottom:10px}
-.tabs button{flex:1}
+main{max-width:1000px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+h1{font-size:18px;margin:0}
+#timer{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+#meta{color:var(--mut)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (orientation:portrait),(max-width:700px){#grid{grid-template-columns:1fr}}
 button{font:inherit;color:var(--fg);background:#2a3440;border:0;border-radius:10px;padding:12px 10px;min-height:44px}
 button.pri{background:var(--acc);color:#04121f;font-weight:700}
-button.on{outline:2px solid var(--acc)}
 button:active{filter:brightness(1.2)}
-.card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:0 0 10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>button{flex:1 1 140px}
+.row>button{flex:1 1 130px}
 #cam{position:relative;width:100%;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
-#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%}
-#cam video{object-fit:fill}
+#feed{position:absolute;inset:0}
+#feed.mir{transform:scaleX(-1)}
+#feed video,#feed canvas{position:absolute;inset:0;width:100%;height:100%}
 #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:16px}
 #bar{height:6px;background:#2a3440;border-radius:3px;overflow:hidden;margin-top:8px}
 #prog{height:100%;width:0;background:var(--ok)}
-#status{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--mut);font-size:14px}
-#big{font-size:52px;font-weight:800;text-align:center;letter-spacing:-1px}
-#sub{text-align:center;color:var(--mut);min-height:1.4em}
-.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
-.slots div{background:#0c1014;border-radius:8px;text-align:center;padding:8px 0;font-weight:700}
-.slots small{display:block;color:var(--mut);font-weight:400;font-size:11px}
-label.t{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
-select,input[type=number]{font:inherit;background:#0c1014;color:var(--fg);border:1px solid #2a3440;border-radius:8px;padding:8px}
-ol#hist{margin:0;padding:0;list-style:none}
-#hist li{display:flex;justify-content:space-between;padding:8px 4px;border-top:1px solid #2a3440;font-variant-numeric:tabular-nums}
+#status{margin-top:6px;color:var(--mut);font-size:14px}
+#big{font-size:clamp(44px,11vw,84px);font-weight:800;text-align:center;line-height:1.1;min-height:1.1em}
+#sub{text-align:center;color:var(--mut);min-height:1.4em;font-size:18px}
+.dot{display:inline-block;width:1.5em;height:1.5em;border-radius:50%;border:2px solid #0008;vertical-align:middle;margin:2px 3px}
+.dot.e{background:transparent;border:2px dashed #667}
+.cur,.sec{text-align:center;margin-top:8px;font-size:20px}
+.peg{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin:0 .08em}
+.peg.g{background:var(--ok)}.peg.w{border:.09em solid #fff}
+ol{margin:0;padding:0;list-style:none}
+#hist li{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-top:1px solid #2a3440;font-variant-numeric:tabular-nums}
 #hist li:first-child{border-top:0}
-#hist b{color:var(--acc)} #hist li.win b{color:var(--ok)}
+#hist .dot{width:1.1em;height:1.1em;margin:1px 2px}
+#hist .r{font-weight:700;color:var(--acc);white-space:nowrap}
+#hist .r .peg{font-size:18px}
 .hidden{display:none!important}
-#markers .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mk{background:#fff;color:#000;border-radius:10px;padding:8px;text-align:center}
-.mk svg{width:100%;height:auto;display:block}
-.mk .btn{margin-top:6px;width:100%;background:#e3e8ee;color:#000;padding:8px}
+details{background:var(--card);border-radius:14px;padding:10px 12px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.set label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:14px}
+.set label.c{flex-direction:row;align-items:center;gap:8px}
+select,input[type=text]{font:inherit;background:#0c1014;color:var(--fg);border:1px solid #2a3440;border-radius:8px;padding:8px;min-width:0}
+input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
+.cr{display:flex;gap:8px;align-items:center}
+.cr input[type=text]{flex:1}
 .tip{color:var(--mut);font-size:14px}
-@media print{
- body{background:#fff;padding:0}
- main>*:not(#markers),#markers>*:not(.grid){display:none!important}
- #markers .grid{display:flex;flex-wrap:wrap;gap:6mm}
- .mk{break-inside:avoid;padding:0;border:0}.mk svg{width:var(--mm);height:var(--mm)}.mk .btn{display:none}
- .mk .lbl{font:12px sans-serif}
-}
 </style>
 </head>
 <body>
 <main>
-<h1>🥫 Match Can Referee</h1>
-<div class="tabs"><button id="tabPlay" class="on">Play</button><button id="tabMk">Markers</button></div>
+<header>
+ <h1>🥫 Match Can</h1>
+ <span id="meta"></span>
+ <span id="timer"></span>
+</header>
 
-<section id="play">
- <div id="cam">
-  <video id="video" playsinline muted autoplay></video>
-  <canvas id="ov"></canvas>
-  <div id="hint">Tap “Start camera”, then line the cans up so every marker faces the phone.</div>
- </div>
- <div id="bar"><div id="prog"></div></div>
- <div id="status"><span id="seen">Camera off</span><span id="modeLbl"></span></div>
-
- <div class="card">
-  <div id="big">–</div>
-  <div id="sub">Set a secret order to begin.</div>
-  <div class="slots" id="slots"></div>
- </div>
-
- <div class="row">
-  <button class="pri" id="btnCam">Start camera</button>
-  <button id="btnNow">Score now</button>
+<div id="grid">
+ <div id="left">
+  <div id="camwrap">
+   <div id="cam">
+    <div id="feed"><video id="video" playsinline muted autoplay></video><canvas id="ov"></canvas></div>
+    <div id="hint">Tap “Start camera”. Line the cans up so every tag faces the phone.</div>
+   </div>
+   <div id="bar"><div id="prog"></div></div>
+   <div id="status">Camera off</div>
+  </div>
  </div>
 
- <div class="card">
-  <div class="row">
-   <button id="btnRand">🎲 Random secret</button>
+ <div id="right">
+  <div class="card">
+   <div id="big">–</div>
+   <div id="sub">Choose a new game to begin.</div>
+   <div class="cur" id="cur"></div>
+  </div>
+  <div class="row" style="margin-bottom:10px">
+   <button class="pri" id="btnRand">🎲 New game</button>
    <button id="btnScan">📷 Scan secret</button>
+   <button id="btnCam">Start camera</button>
+   <button id="btnNow">Score now</button>
   </div>
-  <div class="row" style="margin-top:8px;align-items:center">
-   <span class="tip" style="flex:1">Secret: <b id="secret">not set</b></span>
-   <button id="btnReveal" style="flex:0 0 auto">Reveal</button>
-   <button id="btnClear" style="flex:0 0 auto">Clear history</button>
+  <div class="card">
+   <div class="row" style="align-items:center">
+    <span class="tip" style="flex:1">Secret: <span id="secret">not set</span></span>
+    <button id="btnReveal" style="flex:0 0 auto">Reveal</button>
+    <button id="btnRetry" style="flex:0 0 auto">Retry</button>
+   </div>
   </div>
+  <div class="card"><b>Attempts</b><ol id="hist"></ol><div class="tip" id="noHist">No attempts yet.</div></div>
  </div>
+</div>
 
- <div class="card">
-  <div class="row">
-   <label class="t"><input type="checkbox" id="voice" checked> Voice</label>
-   <label class="t"><input type="checkbox" id="flip"> Flip left/right</label>
-   <label class="t">Detail <select id="res"><option value="640">640</option><option value="960" selected>960</option><option value="1280">1280</option></select></label>
-   <label class="t">Hold <select id="hold"><option value="1000">1.0s</option><option value="1500" selected>1.5s</option><option value="2500">2.5s</option></select></label>
-  </div>
+<details>
+ <summary>Settings</summary>
+ <div class="set">
+  <label>Game mode
+   <select data-k="mode"><option value="classic">Classic – how many in the right place</option><option value="mastermind">Mastermind – right place and wrong place</option><option value="hotcold">Hot / Cold – warmer or colder only</option></select>
+  </label>
+  <label>Cans in the row <select data-k="len" id="lenSel" data-n></select></label>
+  <label>Attempt limit
+   <select data-k="limit" data-n><option value="0">No limit</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select>
+  </label>
+  <label>Countdown timer
+   <select data-k="timer" data-n><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select>
+  </label>
+  <label>Camera
+   <select data-k="cam"><option value="user">Front (selfie)</option><option value="environment">Back</option></select>
+  </label>
+  <label>Detail <select data-k="res" data-n><option value="640">640</option><option value="960">960</option><option value="1280">1280</option></select></label>
+  <label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
+  <label>Voice language
+   <select data-k="lang"><option value="auto">Phone language (en / fr / es)</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
+  </label>
+  <label class="c"><input type="checkbox" data-k="mirror"> Mirror the camera view</label>
+  <label class="c"><input type="checkbox" data-k="flip"> Position 1 = right side of camera image</label>
+  <label class="c"><input type="checkbox" data-k="showCam"> Show camera view</label>
+  <label class="c"><input type="checkbox" data-k="voice"> Voice</label>
+  <label class="c"><input type="checkbox" data-k="sound"> Sound effects</label>
  </div>
-
- <div class="card"><b>Attempts</b><ol id="hist"></ol><div class="tip" id="noHist">No attempts yet.</div></div>
-</section>
-
-<section id="markers" class="hidden">
- <div class="card">
-  <div class="row">
-   <label class="t">Black square (mm) <input type="number" id="mm" value="40" min="10" max="150" style="width:80px"></label>
-   <label class="t"><input type="checkbox" id="quiet" checked> White margin</label>
-   <button id="btnPrint" class="pri">Print sheet</button>
-  </div>
-  <p class="tip">Dictionary: ArUco 4×4 (<code>ARUCO_4X4_1000</code>), IDs 0–5. “Download SVG” gives a true-scale file (mm units) you can import into your slicer/CAD as the tag layer.</p>
-  <p class="tip"><b>3D-print tips:</b> keep high contrast (matte black vs. matte white, no glossy filament); the black border ring is part of the marker; leave a light margin of at least one cell (¹⁄₆ of the black square) around it; aim for 35–50 mm; keep the tag flat and facing the camera. Test the on-screen versions first.</p>
- </div>
- <div class="grid" id="mkGrid"></div>
-</section>
+ <p class="tip" id="modeHelp"></p>
+ <b>Can colours</b>
+ <div class="set" id="colors"></div>
+ <p class="tip">Tag IDs 0–5 match these cans in order. Rename or recolour them to match your printed cylinders.</p>
+ <b>Stats</b>
+ <div id="stats" class="tip"></div>
+ <button id="btnStats" style="margin-top:8px">Reset stats</button>
+</details>
 </main>
 
 <script>
@@ -1370,121 +1393,184 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 (()=>{
 "use strict";
 const $=s=>document.querySelector(s);
-const N=6;
-const det=new AR.Detector({dictionaryName:'ARUCO_4X4_1000',maxHammingDistance:2});
+const K='matchcan.cfg2',K2='matchcan.stats2';
+const DEF=[['Red','#e53935'],['Orange','#fb8c00'],['Yellow','#fdd835'],['Green','#43a047'],['Blue','#1e88e5'],['Purple','#8e24aa']];
+let cfg={mode:'classic',len:6,limit:10,timer:0,cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sound:true,hold:1500,res:960,showCam:true,colors:DEF.map(c=>c.slice())};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
+let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
+const saveStats=()=>{try{localStorage.setItem(K2,JSON.stringify(stats));}catch(e){}};
+const LMAX=()=>cfg.mode==='mastermind'?5:6,LMIN=3;
+if(cfg.len>LMAX()||cfg.len<LMIN)cfg.len=cfg.mode==='mastermind'?4:6;
+const L=()=>cfg.len,P=()=>cfg.mode==='mastermind'?6:cfg.len;
+
+/* ---------- phrases / voice ---------- */
+const PH={
+ en:{match:(e,n)=>`${e} of ${n} match`,mm:(e,m)=>`${e} in the right place, ${m} in the wrong place`,warmer:'Warmer',colder:'Colder',same:'Same as before',first:'First guess recorded',win:'You solved it!',tries:'Out of tries',time:"Time's up",saved:'Secret saved',show:'Show the secret order',ready:'Secret set. Start guessing.'},
+ fr:{match:(e,n)=>`${e} sur ${n} correct${e>1?'s':''}`,mm:(e,m)=>`${e} bien placé${e>1?'s':''}, ${m} mal placé${m>1?'s':''}`,warmer:'Plus chaud',colder:'Plus froid',same:'Pareil',first:'Premier essai enregistré',win:'Bravo, résolu !',tries:"Plus d'essais",time:'Temps écoulé',saved:'Secret enregistré',show:"Montrez l'ordre secret",ready:'Secret prêt. Commencez à deviner.'},
+ es:{match:(e,n)=>`${e} de ${n} correctas`,mm:(e,m)=>`${e} en su lugar, ${m} en lugar equivocado`,warmer:'Más caliente',colder:'Más frío',same:'Igual',first:'Primer intento registrado',win:'¡Lo resolviste!',tries:'Sin intentos',time:'Se acabó el tiempo',saved:'Secreto guardado',show:'Muestra el orden secreto',ready:'Secreto listo. Empieza a adivinar.'}
+};
+const LC={en:'en-US',fr:'fr-FR',es:'es-ES'};
+const lang=()=>{if(cfg.lang!=='auto')return cfg.lang;const l=(navigator.language||'en').slice(0,2);return PH[l]?l:'en';};
+const ph=(k,...a)=>{const p=PH[lang()][k];return typeof p==='function'?p(...a):p;};
+function say(t){
+  if(!cfg.voice||!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),l=lang();u.lang=LC[l];
+    const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(l));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}
+}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+/* ---------- sound / haptics ---------- */
+let ac=null;
+function beep(seq){
+  if(!cfg.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';
+      g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d;});}catch(e){}
+}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- state ---------- */
+let state='idle',secret=null,reveal=false,hist=[],prevE=null,t0=0,tInt=null;
+let stream=null,running=false,lastOrder=null,lastT=0,curSig=null,since=0,handled=null,lostSince=0;
 const video=$('#video'),ov=$('#ov'),octx=ov.getContext('2d');
 const work=document.createElement('canvas'),wctx=work.getContext('2d',{willReadFrequently:true});
-let stream=null,running=false,secret=null,mode='play',won=false,reveal=false,hist=[];
-let curSig=null,since=0,handled=null,lostSince=0,lastOrder=null,lastT=0;
+const det=new AR.Detector({dictionaryName:'ARUCO_4X4_1000',maxHammingDistance:2});
 
-/* ---------- helpers ---------- */
-function say(t){
-  if(!$('#voice').checked||!('speechSynthesis' in window))return;
-  try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));}catch(e){}
-}
-function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function shuffle(){const a=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function setBig(t,c){$('#big').textContent=t;$('#big').style.color=c||'';}
-function setSub(t){$('#sub').textContent=t;}
+const cname=i=>cfg.colors[i]?cfg.colors[i][0]:'#'+i;
+const dot=(i,c)=>`<i class="dot ${c||''}" style="${i==null?'':'background:'+cfg.colors[i][1]}" title="${i==null?'':cname(i)}"></i>`;
+const dots=a=>a.map(i=>dot(i)).join('');
+const setBig=(h,c)=>{$('#big').innerHTML=h;$('#big').style.color=c||'';};
+const setSub=t=>{$('#sub').textContent=t;};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const MODE_HELP={classic:'Arrange the cans. The score is how many are in exactly the right position.',
+ mastermind:'The secret uses some of the 6 cans. Place that many in the row (set the others aside, out of view). You get right-place pegs (green) and wrong-place pegs (white ring).',
+ hotcold:'No numbers. You only hear whether the new arrangement is warmer or colder than your previous one.'};
 
-/* ---------- UI render ---------- */
-function renderSlots(order){
-  $('#slots').innerHTML=Array.from({length:N},(_,i)=>`<div>${order?order[i]:'–'}<small>pos ${i+1}</small></div>`).join('');
-}
+/* ---------- render ---------- */
+function renderMeta(){$('#meta').textContent=state==='play'||state==='won'||state==='lost'?`Attempt ${hist.length}${cfg.limit?' / '+cfg.limit:''}`:'';}
 function renderSecret(){
-  $('#secret').textContent=secret?(reveal?secret.join(' '):'● ● ● ● ● ●'):'not set';
+  $('#secret').innerHTML=secret?(reveal?dots(secret):Array.from({length:secret.length},()=>'<i class="dot e"></i>').join('')):'not set';
   $('#btnReveal').textContent=reveal?'Hide':'Reveal';
-  $('#modeLbl').textContent=mode==='secret'?'SECRET MODE – hide from players':'';
-  $('#modeLbl').style.color=mode==='secret'?'var(--warn)':'';
 }
 function renderHist(){
   $('#noHist').classList.toggle('hidden',hist.length>0);
-  $('#hist').innerHTML=hist.map((h,i)=>`<li class="${h.score===N?'win':''}"><span>#${hist.length-i} &nbsp; ${h.order.join(' ')}</span><b>${h.score}/${N}</b></li>`).join('');
+  $('#hist').innerHTML=hist.map((h,i)=>{
+    let r;
+    if(cfg.mode==='hotcold')r={first:'•',warmer:'🔥',colder:'❄️',same:'＝'}[h.tag];
+    else if(cfg.mode==='mastermind')r='<i class="peg g"></i>'.repeat(h.e)+'<i class="peg w"></i>'.repeat(h.m)||'0';
+    else r=`${h.e}/${L()}`;
+    return `<li><span>#${hist.length-i} ${dots(h.order)}</span><span class="r">${r}</span></li>`;}).join('');
 }
-function newGame(s,m){
-  secret=s;mode=m;won=false;reveal=false;hist=[];handled=lastOrder?lastOrder.join(''):null;
-  renderSecret();renderHist();
-  if(m==='secret'){setBig('🔒');setSub('Point the camera at the secret arrangement and hold still.');say('Show the secret order');}
-  else{setBig('Ready',' ');setSub('Secret set. Arrange the cans and hold still.');say('Secret set. Start guessing.');}
+function renderCur(order){$('#cur').innerHTML=Array.from({length:L()},(_,i)=>order&&order[i]!=null?dot(order[i]):'<i class="dot e"></i>').join('');}
+function renderStats(){
+  const k=`${cfg.mode}-${L()}`,s=stats[k]||{played:0,wins:0,best:null};
+  $('#stats').textContent=`This setup: ${s.played} played, ${s.wins} won, best ${s.best==null?'–':s.best+' attempts'}.`;
 }
+function renderAll(){renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();$('#modeHelp').textContent=MODE_HELP[cfg.mode];}
 
-/* ---------- game logic ---------- */
+/* ---------- game ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startTimer(){t0=performance.now();clearInterval(tInt);tInt=setInterval(updTimer,250);updTimer();}
+function updTimer(){
+  const s=(performance.now()-t0)/1000;
+  if(cfg.timer){const rem=cfg.timer*60-s;if(rem<=0){endGame(false,'time');return;}$('#timer').textContent=fmt(rem);$('#timer').style.color=rem<15?'var(--bad)':'';}
+  else $('#timer').textContent=fmt(s);
+}
+function resetGame(){
+  clearInterval(tInt);$('#timer').textContent='';state='idle';secret=null;reveal=false;hist=[];prevE=null;
+  setBig('–');setSub('Choose a new game to begin.');renderAll();
+}
+function newGame(kind){
+  clearInterval(tInt);hist=[];prevE=null;reveal=false;$('#timer').textContent='';handled=lastOrder?lastOrder.join(''):null;
+  if(kind==='random'){secret=shuffle([...Array(P()).keys()]).slice(0,L());state='play';startTimer();setBig('Ready');setSub(ph('ready'));say(ph('ready'));beep([[520,.12]]);}
+  else{secret=null;state='secret';setBig('🔒');setSub(ph('show'));say(ph('show'));}
+  renderAll();if(!running)startCam();
+}
+function endGame(win,why){
+  clearInterval(tInt);state=win?'won':'lost';reveal=true;
+  const k=`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
+  s.played++;if(win){s.wins++;if(s.best==null||hist.length<s.best)s.best=hist.length;}saveStats();
+  if(win){setBig('🎉 '+(cfg.mode==='hotcold'?'':`${L()} / ${L()}`),'var(--ok)');setSub(`${ph('win')} (${hist.length})`);say(ph('win'));beep([[523,.12],[659,.12],[784,.12],[1047,.3]]);buzz([200,80,200,80,400]);}
+  else{const m=ph(why==='time'?'time':'tries');setBig(m,'var(--bad)');setSub('Secret revealed below. Retry or start a new game.');say(m);beep([[300,.25],[220,.4]]);buzz(400);}
+  renderAll();
+}
 function handle(order){
-  if(mode==='secret'){
-    secret=order.slice();mode='play';reveal=false;renderSecret();
-    setBig('Locked 🔒');setSub('Secret saved. Rearrange the cans and start guessing!');say('Secret saved');buzz(100);return;
+  if(state==='secret'){
+    secret=order.slice();state='play';reveal=false;hist=[];prevE=null;startTimer();
+    setBig('Locked 🔒');setSub(ph('saved'));say(ph('saved'));beep([[600,.12]]);buzz(100);renderAll();return;
   }
-  if(!secret){setSub('Set a secret order first (Random or Scan).');return;}
-  if(won)return;
-  const score=order.reduce((n,id,i)=>n+(id===secret[i]?1:0),0);
-  hist.unshift({order:order.slice(),score});renderHist();
-  setBig(`${score} of ${N}`,score===N?'var(--ok)':score>=4?'var(--warn)':'');
-  if(score===N){won=true;reveal=true;renderSecret();setSub('All six match – you win! 🎉');say('Six of six. You win!');buzz([200,80,200,80,400]);}
-  else{setSub(`Attempt ${hist.length}: ${score} in the right place.`);say(`${score} of ${N} match`);buzz(60);}
+  if(state!=='play'){if(state==='idle')setSub('Choose a new game first.');return;}
+  const n=L();let e=0;order.forEach((id,i)=>{if(id===secret[i])e++;});
+  const common=order.filter(id=>secret.includes(id)).length,m=common-e;
+  let tag='';
+  if(cfg.mode==='hotcold')tag=prevE==null?'first':e>prevE?'warmer':e<prevE?'colder':'same';
+  prevE=e;hist.unshift({order:order.slice(),e,m,tag});renderHist();renderMeta();
+  if(e===n){endGame(true);return;}
+  if(cfg.mode==='classic'){setBig(`${e} of ${n}`,e>=n-2?'var(--warn)':'');setSub(ph('match',e,n));say(ph('match',e,n));beep([[e*90+300,.15]]);}
+  else if(cfg.mode==='mastermind'){
+    setBig(('<i class="peg g"></i>'.repeat(e)+'<i class="peg w"></i>'.repeat(m))||'0');setSub(ph('mm',e,m));say(ph('mm',e,m));beep([[440,.15]]);
+  }else{
+    const em={first:'•',warmer:'🔥',colder:'❄️',same:'＝'}[tag];
+    setBig(`${em} ${ph(tag)}`,tag==='warmer'?'var(--warn)':tag==='colder'?'var(--acc)':'');setSub('');say(ph(tag));
+    beep(tag==='warmer'?[[600,.1],[800,.15]]:tag==='colder'?[[500,.1],[320,.15]]:[[440,.15]]);
+  }
+  buzz(60);
+  if(cfg.limit&&hist.length>=cfg.limit)endGame(false,'tries');
 }
 
-/* ---------- camera loop ---------- */
+/* ---------- camera ---------- */
 async function startCam(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    $('#hint').textContent='Camera API unavailable. This page must be served over HTTPS (or localhost).';return;
-  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#hint').classList.remove('hidden');$('#hint').textContent='Camera unavailable. This page must be on HTTPS.';return;}
   try{
-    // prime speech on iOS (needs a user gesture)
     if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cfg.cam},width:{ideal:1920},height:{ideal:1080}},audio:false});
     video.srcObject=stream;await video.play();
-    $('#hint').classList.add('hidden');$('#btnCam').textContent='Stop camera';
-    try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}
-    running=true;requestAnimationFrame(tick);
-  }catch(e){
-    $('#hint').classList.remove('hidden');$('#hint').textContent='Camera error: '+(e.message||e.name)+'. Allow camera access and use HTTPS.';
-  }
+    $('#hint').classList.add('hidden');$('#btnCam').textContent='Stop camera';wake();
+    if(!running){running=true;requestAnimationFrame(tick);}
+  }catch(e){$('#hint').classList.remove('hidden');$('#hint').textContent='Camera error: '+(e.message||e.name)+'. Allow camera access.';}
 }
 function stopCam(){
   running=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
   octx.clearRect(0,0,ov.width,ov.height);$('#hint').classList.remove('hidden');$('#hint').textContent='Camera stopped.';
-  $('#btnCam').textContent='Start camera';$('#seen').textContent='Camera off';$('#prog').style.width='0';
+  $('#btnCam').textContent='Start camera';$('#status').textContent='Camera off';$('#prog').style.width='0';
 }
+function wake(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)wake();});
+
 function tick(t){
   if(!running)return;
   requestAnimationFrame(tick);
   if(t-lastT<90||video.readyState<2||!video.videoWidth)return;
   lastT=t;
-  const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,+$('#res').value/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
+  const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,cfg.res/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
   if(work.width!==w||work.height!==h){work.width=ov.width=w;work.height=ov.height=h;$('#cam').style.aspectRatio=vw+'/'+vh;}
   wctx.drawImage(video,0,0,w,h);
-  let ms=[];
-  try{ms=det.detect(wctx.getImageData(0,0,w,h));}catch(e){}
-  const found=new Map();
+  let ms=[];try{ms=det.detect(wctx.getImageData(0,0,w,h));}catch(e){}
+  const pool=P(),n=L(),found=new Map();
   for(const m of ms){
-    if(m.id<0||m.id>=N)continue;
-    const cx=m.corners.reduce((a,p)=>a+p.x,0)/4,cy=m.corners.reduce((a,p)=>a+p.y,0)/4;
-    const o=found.get(m.id);
+    if(m.id<0||m.id>=pool)continue;
+    const cx=m.corners.reduce((a,p)=>a+p.x,0)/4,cy=m.corners.reduce((a,p)=>a+p.y,0)/4,o=found.get(m.id);
     if(!o||m.hammingDistance<o.hd)found.set(m.id,{id:m.id,cx,cy,c:m.corners,hd:m.hammingDistance});
   }
-  const flip=$('#flip').checked;
-  const list=[...found.values()].sort((a,b)=>flip?b.cx-a.cx:a.cx-b.cx);
-  const full=list.length===N,order=full?list.map(m=>m.id):null;
+  const list=[...found.values()].sort((a,b)=>cfg.flip?b.cx-a.cx:a.cx-b.cx);
+  const full=list.length===n,order=full?list.map(m=>m.id):null;
   lastOrder=order;
 
-  // overlay
-  octx.clearRect(0,0,w,h);octx.lineWidth=Math.max(2,w/320);
-  octx.font=`bold ${Math.round(w/16)}px system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
+  octx.clearRect(0,0,w,h);octx.font=`bold ${Math.round(w/14)}px system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
   list.forEach((m,i)=>{
-    octx.strokeStyle=full?'#3ddc84':'#ffb020';octx.beginPath();
+    octx.lineWidth=Math.max(3,w/180);octx.strokeStyle=cfg.colors[m.id][1];octx.beginPath();
     m.c.forEach((p,j)=>j?octx.lineTo(p.x,p.y):octx.moveTo(p.x,p.y));octx.closePath();octx.stroke();
-    const lbl=full?String(i+1):'id'+m.id;
-    octx.lineWidth=Math.max(3,w/200);octx.strokeStyle='#000';octx.strokeText(lbl,m.cx,m.cy);
-    octx.fillStyle=full?'#3ddc84':'#ffb020';octx.fillText(lbl,m.cx,m.cy);octx.lineWidth=Math.max(2,w/320);
+    if(full){octx.save();octx.translate(m.cx,m.cy);if(cfg.mirror)octx.scale(-1,1);
+      octx.lineWidth=Math.max(4,w/150);octx.strokeStyle='#000';octx.strokeText(i+1,0,0);octx.fillStyle='#fff';octx.fillText(i+1,0,0);octx.restore();}
   });
 
-  // status
-  const missing=[0,1,2,3,4,5].filter(i=>!found.has(i));
-  $('#seen').textContent=full?'All 6 markers visible':`Seeing ${found.size}/6 · missing ${missing.join(', ')}`;
-  renderSlots(order);
+  const missing=pool===n?[...Array(pool).keys()].filter(i=>!found.has(i)).map(cname):[];
+  $('#status').textContent=full?`All ${n} cans visible`:list.length>n?`Too many cans in view (${list.length}) – set ${list.length-n} aside`:`Seeing ${list.length} of ${n}`+(missing.length?` · missing ${missing.join(', ')}`:'');
+  renderCur(order);
 
-  // hold-to-score
-  const HOLD=+$('#hold').value;
+  const HOLD=cfg.hold;
   if(full){
     lostSince=0;const sig=order.join('');
     if(sig!==curSig){curSig=sig;since=t;}
@@ -1493,52 +1579,47 @@ function tick(t){
     $('#prog').style.background=sig===handled?'var(--mut)':'var(--ok)';
     if(held>=HOLD&&sig!==handled){handled=sig;handle(order);}
   }else{
-    curSig=null;$('#prog').style.width='0';
-    if(!lostSince)lostSince=t;
-    if(t-lostSince>800)handled=null; // re-arm after markers were out of view
+    curSig=null;$('#prog').style.width='0';if(!lostSince)lostSince=t;if(t-lostSince>800)handled=null;
   }
 }
 
-/* ---------- markers tab ---------- */
-function svgFor(id,quiet,mm){
-  const code=det.dictionary.codeList[id],k=quiet?8/6:1,s=+(mm*k).toFixed(2);
-  let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${quiet?'0 0 8 8':'1 1 6 6'}" width="${s}mm" height="${s}mm" shape-rendering="crispEdges">`+
-    `<rect width="8" height="8" fill="#fff"/><rect x="1" y="1" width="6" height="6" fill="#000"/>`;
-  for(let y=0;y<4;y++)for(let x=0;x<4;x++)if(code[y*4+x]==='1')o+=`<rect x="${x+2}" y="${y+2}" width="1" height="1" fill="#fff"/>`;
-  return o+'</svg>';
+/* ---------- settings wiring ---------- */
+function buildLen(){
+  const s=$('#lenSel');s.innerHTML='';for(let i=LMIN;i<=LMAX();i++){const o=document.createElement('option');o.value=i;o.textContent=i+' cans'+(cfg.mode==='mastermind'?' (of 6)':'');s.appendChild(o);}
+  s.value=cfg.len;
 }
-function renderMarkers(){
-  const mm=Math.max(10,+$('#mm').value||40),q=$('#quiet').checked,k=q?8/6:1;
-  $('#mkGrid').innerHTML=[0,1,2,3,4,5].map(i=>
-    `<div class="mk" style="--mm:${(mm*k).toFixed(1)}mm">${svgFor(i,q,mm)}<div class="lbl"><b>ID ${i}</b> · ${mm} mm</div><button class="btn" data-id="${i}">Download SVG</button></div>`).join('');
+function applyView(){$('#feed').classList.toggle('mir',cfg.mirror);$('#camwrap').classList.toggle('hidden',!cfg.showCam);$('#grid').style.gridTemplateColumns=cfg.showCam?'':'1fr';}
+function sync(){document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!cfg[k];else el.value=cfg[k];});}
+function onCfg(k){
+  if(k==='mode'){cfg.len=cfg.mode==='mastermind'?4:6;buildLen();resetGame();}
+  else if(k==='len'||k==='limit'||k==='timer')resetGame();
+  else if(k==='cam'){cfg.mirror=cfg.flip=cfg.cam==='user';sync();applyView();if(running)startCam();}
+  else if(k==='mirror'||k==='showCam')applyView();
+  renderAll();
 }
-$('#mkGrid').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-id]');if(!b)return;
-  const id=+b.dataset.id,mm=Math.max(10,+$('#mm').value||40);
-  const url=URL.createObjectURL(new Blob([svgFor(id,$('#quiet').checked,mm)],{type:'image/svg+xml'}));
-  const a=document.createElement('a');a.href=url;a.download=`aruco4x4_id${id}_${mm}mm.svg`;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
+buildLen();sync();
+document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('change',()=>{
+  const k=el.dataset.k;let v=el.type==='checkbox'?el.checked:el.value;if(el.hasAttribute('data-n'))v=+v;cfg[k]=v;onCfg(k);save();}));
+$('#colors').innerHTML=cfg.colors.map((c,i)=>`<div class="cr"><b>${i}</b><input type="color" value="${c[1]}" data-ci="${i}"><input type="text" value="${c[0]}" data-cn="${i}"></div>`).join('');
+$('#colors').addEventListener('input',e=>{
+  const t=e.target;if(t.dataset.ci!=null)cfg.colors[+t.dataset.ci][1]=t.value;else if(t.dataset.cn!=null)cfg.colors[+t.dataset.cn][0]=t.value;
+  save();renderAll();
 });
-$('#mm').oninput=$('#quiet').onchange=renderMarkers;
-$('#btnPrint').onclick=()=>window.print();
-
-/* ---------- wiring ---------- */
-function tab(p){
-  $('#play').classList.toggle('hidden',!p);$('#markers').classList.toggle('hidden',p);
-  $('#tabPlay').classList.toggle('on',p);$('#tabMk').classList.toggle('on',!p);
-}
-$('#tabPlay').onclick=()=>tab(true);$('#tabMk').onclick=()=>tab(false);
+$('#btnStats').onclick=()=>{stats={};saveStats();renderStats();};
+$('#btnRand').onclick=()=>newGame('random');
+$('#btnScan').onclick=()=>newGame('scan');
 $('#btnCam').onclick=()=>running?stopCam():startCam();
-$('#btnRand').onclick=()=>newGame(shuffle(),'play');
-$('#btnScan').onclick=()=>{newGame(null,'secret');if(!running)startCam();};
 $('#btnReveal').onclick=()=>{reveal=!reveal;renderSecret();};
-$('#btnClear').onclick=()=>{hist=[];won=false;handled=lastOrder?lastOrder.join(''):null;renderHist();setBig('–');setSub(secret?'History cleared. Keep guessing!':'Set a secret order to begin.');};
+$('#btnRetry').onclick=()=>{
+  if(!secret)return;hist=[];prevE=null;reveal=false;state='play';handled=lastOrder?lastOrder.join(''):null;setBig('Ready');setSub(ph('ready'));startTimer();renderAll();
+};
 $('#btnNow').onclick=()=>{
   if(!running){setSub('Start the camera first.');return;}
-  if(!lastOrder){setSub('Need all 6 markers visible to score.');return;}
+  if(!lastOrder){setSub(`Need all ${L()} cans visible to score.`);return;}
   handled=lastOrder.join('');handle(lastOrder);
 };
-renderSlots(null);renderSecret();renderHist();renderMarkers();
+applyView();renderAll();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
 </body>
