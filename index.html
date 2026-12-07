@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Match Can</title>
+<title>Match Can – PlasticKraken</title>
 <style>
 :root{--bg:#101418;--card:#1b222a;--fg:#eef2f6;--mut:#8fa0b0;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5d5d;--acc:#4da3ff}
 *{box-sizing:border-box}
@@ -58,86 +58,70 @@ input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
 .cr{display:flex;gap:8px;align-items:center}
 .cr input[type=text]{flex:1}
 .tip{color:var(--mut);font-size:14px}
+
+.scr{padding:6px 0}
+.lg{fill:#fff;display:block;margin:0 auto}
+#splash{position:fixed;inset:0;z-index:99;background:#0b0f13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .6s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .lg{width:min(46vw,44vh);height:auto;animation:rise 1.3s ease-out}
+.st{letter-spacing:.3em;text-transform:uppercase;color:var(--mut);font-size:13px;animation:rise 1.6s ease-out}
+.sn{font-size:34px;font-weight:800;animation:rise 1.9s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:10px;margin:8px 0}
+.top h2{margin:0;font-size:20px;flex:1}
+.top button{flex:0 0 auto}
+#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.gb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:14px;background:var(--card);border-radius:14px;gap:2px}
+.gb span{font-size:28px}.gb b{font-size:18px}.gb small{color:var(--mut)}
+.col{display:flex;flex-direction:column;gap:10px;max-width:460px;margin:12px auto}
+#rtext{font-size:18px;line-height:1.5}
+.mh{text-align:center}.mh h1{font-size:26px;margin:8px 0 2px}
+a{color:var(--acc)}
+#s-play[data-mode=copy] .so,#s-play[data-mode=memory] .so{display:none}
+#target{text-align:center;font-size:clamp(20px,5vw,34px);min-height:1.6em}
 </style>
 </head>
 <body>
+<div id="splash"><svg class="lg" viewBox="0 0 283 324"><use href="#logo"/></svg><div class="st">PlasticKraken presents</div><div class="sn">Match Can</div></div>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 283 324"><path d="M0.1 208.8C0.2 145.4 0.5 94.5 0.8 95.7C1.8 99.0 4.7 102.0 7.0 102.0C9.8 102.0 13.3 98.3 12.5 96.2C6.4 81.4 22.7 69.7 33.5 81.0C40.0 87.8 37.1 97.8 20.1 128.5C5.7 154.3 1.8 167.9 3.9 185.1C6.2 203.3 17.9 217.2 29.0 215.0C31.5 214.5 37.4 214.1 42.1 214.0C52.6 214.0 57.0 213.2 57.0 211.4C57.0 209.8 55.4 209.5 54.5 211.0C53.5 212.7 47.4 212.1 45.7 210.2C43.2 207.5 43.5 205.2 46.0 207.5C48.2 209.5 52.7 208.9 53.6 206.5C54.5 204.1 59.9 208.6 62.1 213.4C69.3 229.9 61.1 252.9 47.0 255.5C34.6 257.8 33.7 246.6 46.0 244.0C53.6 242.4 57.3 239.4 59.4 233.3C62.1 225.4 61.3 214.3 58.1 215.5C57.2 215.9 50.7 216.6 43.5 217.1C28.4 218.2 21.9 219.9 14.7 224.9C-5.9 239.3 -1.9 272.7 21.8 283.8C28.9 287.1 42.9 287.6 49.2 284.7L53.0 283.0L53.0 276.6C53.0 262.9 58.8 251.3 71.8 239.4L79.5 232.2L79.5 223.4C79.4 213.2 76.7 206.3 70.8 201.5L67.5 198.9L70.7 200.4C72.4 201.3 74.2 202.4 74.5 203.0C76.0 205.5 79.6 203.5 87.4 195.8C95.8 187.5 95.8 187.5 93.4 192.1C92.2 194.7 88.4 199.2 85.1 202.2L79.1 207.6L80.6 211.9C81.4 214.2 82.1 219.0 82.3 222.6C82.4 226.1 82.9 229.0 83.4 229.0C85.5 229.0 102.7 210.2 105.5 204.8C109.0 198.1 109.4 198.0 107.5 204.2C104.4 214.7 98.9 221.6 83.5 234.6C64.9 250.3 59.3 259.6 58.3 276.0C56.9 299.2 68.3 317.1 88.0 322.6C91.8 323.6 85.1 323.8 46.2 323.9L0.0 324.0L0.1 208.8ZM107.7 322.5C126.1 317.5 139.0 300.2 139.0 280.5C139.0 266.5 129.9 257.2 120.9 262.0C116.8 264.2 119.2 270.8 124.7 272.4C130.0 274.0 130.1 285.8 124.9 293.0C115.7 305.7 96.1 302.0 92.0 286.9C89.0 276.0 93.6 270.3 116.5 256.4C126.2 250.5 134.5 242.4 138.5 234.8L141.5 229.1L144.5 234.8C148.9 243.1 157.9 251.5 170.4 258.8C190.1 270.4 195.0 277.8 190.5 288.8C184.2 303.6 165.4 305.1 157.3 291.3C153.3 284.4 153.8 273.8 158.3 272.4C166.1 270.0 166.1 261.0 158.3 261.0C144.4 261.0 139.7 281.5 149.0 300.7C154.3 311.5 163.7 319.4 175.0 322.4C180.1 323.8 177.6 323.9 141.5 323.9C106.1 323.9 103.0 323.7 107.7 322.5ZM193.6 323.0C223.9 317.0 235.8 274.4 214.4 248.3C212.5 246.0 205.7 239.6 199.2 234.1C184.3 221.4 177.6 212.7 175.5 203.4C175.0 201.3 176.3 202.7 179.9 208.1C184.5 215.1 198.0 229.0 200.1 229.0C200.6 229.0 201.0 226.1 201.0 222.5C201.0 218.8 201.7 214.3 202.7 211.9L204.3 207.8L198.6 202.8C193.7 198.4 188.0 190.8 188.0 188.5C188.0 188.1 189.9 189.9 192.2 192.5C194.5 195.1 198.6 199.0 201.4 201.2C206.2 205.1 206.3 205.1 208.4 203.2C212.6 199.3 215.8 198.4 211.8 202.2C206.0 207.6 203.6 213.9 203.5 223.8L203.5 232.1L211.6 239.5C224.6 251.4 228.8 259.4 229.9 274.4L230.5 283.3L236.0 285.2C247.9 289.4 264.0 285.2 272.5 275.9C284.7 262.3 284.9 242.2 272.9 228.5C266.8 221.6 253.1 217.1 237.5 217.0C234.2 217.0 229.8 216.6 227.7 216.1C223.3 215.1 222.0 216.9 222.0 223.8C222.0 235.1 226.3 241.2 236.1 243.7C244.4 245.8 247.1 248.4 245.2 252.4C243.4 256.5 233.9 256.7 229.0 252.7C217.0 243.1 215.2 213.3 226.2 207.1C228.5 205.8 229.0 205.8 230.5 207.3C232.4 209.3 234.3 209.4 237.1 208.0C239.5 206.7 239.6 208.2 237.2 210.3C235.1 212.2 229.9 212.5 228.3 210.9C227.5 210.1 227.0 210.1 226.5 211.0C225.2 213.0 226.8 213.4 241.4 214.0C249.2 214.4 256.2 215.0 256.9 215.4C258.5 216.5 266.0 211.8 270.2 207.2C279.5 196.9 282.3 178.3 277.4 159.3C275.6 152.0 270.5 141.4 260.6 124.0C252.7 110.0 247.5 98.0 246.5 91.4C244.5 77.8 262.9 71.1 270.5 82.7C272.3 85.4 272.6 89.3 271.5 95.7C270.9 99.3 271.0 99.9 273.0 101.0C276.3 102.8 279.9 101.4 281.5 97.7C282.7 94.9 282.9 110.1 283.0 209.2L283.0 324.0L236.2 323.9C209.3 323.8 191.2 323.4 193.6 323.0ZM54.5 189.6C44.0 184.8 39.7 177.3 39.2 162.9C38.6 148.3 39.7 144.1 49.5 124.0C58.8 104.9 60.7 98.1 58.9 90.3C52.0 59.1 10.2 56.8 0.9 87.0C0.5 88.4 0.1 69.4 0.1 44.8L0.0 0.0L67.2 0.1C125.5 0.1 133.7 0.3 128.5 1.5C83.6 11.4 63.6 55.2 80.5 106.4C87.6 128.1 89.5 131.7 95.1 134.1C100.2 136.3 104.4 139.8 100.5 138.7C93.5 136.6 91.3 136.8 89.1 139.5C86.4 143.1 86.4 145.7 89.5 152.9C93.0 161.3 93.5 165.8 91.6 172.3C86.9 188.6 69.5 196.7 54.5 189.6ZM208.5 190.7C199.3 187.2 193.0 179.9 191.0 170.8C189.8 164.8 190.4 160.5 193.6 153.1C196.6 146.4 196.7 142.1 193.9 139.1C191.7 136.8 191.6 136.8 183.4 138.5C180.6 139.1 180.6 139.1 182.5 137.5C183.6 136.5 186.4 134.9 188.8 133.8C193.8 131.5 194.6 130.0 201.5 109.5C213.4 74.5 210.7 46.7 193.4 24.7C185.1 14.0 168.9 4.3 155.1 1.5C149.4 0.4 157.2 0.2 215.8 0.1L283.0 0.0L282.9 44.2C282.9 79.3 282.6 87.9 281.7 85.5C273.5 64.7 250.4 58.7 234.4 73.2C226.3 80.7 223.6 86.9 224.2 97.4C224.6 105.6 224.9 106.3 232.8 122.2C242.8 142.3 244.3 147.4 244.3 160.5C244.3 173.0 242.1 179.0 235.0 185.3C227.9 191.7 216.8 193.9 208.5 190.7ZM80.8 184.6C88.9 179.5 93.2 169.0 87.2 169.0C80.0 169.0 72.5 164.7 69.5 158.9C67.2 154.6 67.7 147.6 71.0 136.1C75.5 120.7 74.9 113.4 68.9 110.9C63.5 108.7 61.2 112.6 65.6 116.6C68.7 119.5 68.7 119.5 60.9 135.5C49.7 158.5 49.0 174.6 58.8 183.8C64.3 188.9 73.5 189.3 80.8 184.6ZM223.0 185.0C234.3 176.9 233.6 157.1 221.0 132.6C215.5 122.0 214.8 117.7 218.1 116.0C220.8 114.5 220.3 110.6 217.2 110.2C215.8 110.0 213.9 110.9 211.9 113.0C208.9 116.0 208.8 116.4 209.2 122.3C209.5 125.7 210.9 132.3 212.3 137.0C214.9 145.6 215.4 148.8 215.2 154.9C214.9 161.5 204.6 169.0 195.8 169.0C192.4 169.0 192.1 171.4 194.9 176.8C200.1 186.9 214.4 191.1 223.0 185.0ZM108.3 169.0C104.5 166.7 102.0 162.3 102.0 158.0C102.0 152.9 106.0 154.5 112.0 162.1C118.3 170.1 116.3 173.9 108.3 169.0ZM167.0 169.3C167.0 167.0 174.9 157.0 177.7 155.7C184.1 152.8 181.8 164.2 175.1 168.7C171.1 171.4 167.0 171.7 167.0 169.3Z"/></symbol></svg>
 <main>
-<header>
- <h1>🥫 Match Can</h1>
- <span id="meta"></span>
- <span id="timer"></span>
-</header>
-
-<div id="grid">
- <div id="left">
-  <div id="camwrap">
-   <div id="cam">
-    <div id="feed"><video id="video" playsinline muted autoplay></video><canvas id="ov"></canvas></div>
-    <div id="hint">Tap “Start camera”. Line the cans up so every tag faces the phone.</div>
-   </div>
-   <div id="bar"><div id="prog"></div></div>
-   <div id="status">Camera off</div>
-  </div>
- </div>
-
- <div id="right">
-  <div class="card">
-   <div id="big">–</div>
-   <div id="sub">Choose a new game to begin.</div>
-   <div class="cur" id="cur"></div>
-  </div>
-  <div class="row" style="margin-bottom:10px">
-   <button class="pri" id="btnRand">🎲 New game</button>
-   <button id="btnScan">📷 Scan secret</button>
-   <button id="btnCam">Start camera</button>
-   <button id="btnNow">Score now</button>
-  </div>
-  <div class="card">
-   <div class="row" style="align-items:center">
-    <span class="tip" style="flex:1">Secret: <span id="secret">not set</span></span>
-    <button id="btnReveal" style="flex:0 0 auto">Reveal</button>
-    <button id="btnRetry" style="flex:0 0 auto">Retry</button>
-   </div>
-  </div>
-  <div class="card"><b>Attempts</b><ol id="hist"></ol><div class="tip" id="noHist">No attempts yet.</div></div>
- </div>
-</div>
-
-<details>
- <summary>Settings</summary>
- <div class="set">
-  <label>Game mode
-   <select data-k="mode"><option value="classic">Classic – how many in the right place</option><option value="mastermind">Mastermind – right place and wrong place</option><option value="hotcold">Hot / Cold – warmer or colder only</option></select>
-  </label>
-  <label>Cans in the row <select data-k="len" id="lenSel" data-n></select></label>
-  <label>Attempt limit
-   <select data-k="limit" data-n><option value="0">No limit</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select>
-  </label>
-  <label>Countdown timer
-   <select data-k="timer" data-n><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select>
-  </label>
-  <label>Camera
-   <select data-k="cam"><option value="user">Front (selfie)</option><option value="environment">Back</option></select>
-  </label>
-  <label>Detail <select data-k="res" data-n><option value="640">640</option><option value="960">960</option><option value="1280">1280</option></select></label>
-  <label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
-  <label>Voice language
-   <select data-k="lang"><option value="auto">Phone language (en / fr / es)</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
-  </label>
-  <label class="c"><input type="checkbox" data-k="mirror"> Mirror the camera view</label>
-  <label class="c"><input type="checkbox" data-k="flip"> Position 1 = right side of camera image</label>
-  <label class="c"><input type="checkbox" data-k="showCam"> Show camera view</label>
-  <label class="c"><input type="checkbox" data-k="voice"> Voice</label>
-  <label class="c"><input type="checkbox" data-k="sound"> Sound effects</label>
- </div>
- <p class="tip" id="modeHelp"></p>
- <b>Can colours</b>
- <div class="set" id="colors"></div>
- <p class="tip">Tag IDs 0–5 match these cans in order. Rename or recolour them to match your printed cylinders.</p>
- <b>Stats</b>
- <div id="stats" class="tip"></div>
- <button id="btnStats" style="margin-top:8px">Reset stats</button>
-</details>
+<section id="s-menu" class="scr hidden"><div class="mh"><svg class="lg" viewBox="0 0 283 324" style="width:90px"><use href="#logo"/></svg><h1>Match Can</h1><div class="tip">by PlasticKraken</div></div>
+ <div id="games"></div><div class="row"><button id="bSet">⚙️ Settings</button><button id="bAbout">ℹ️ About</button></div></section>
+<section id="s-gmenu" class="scr hidden"><div class="top"><button data-back>←</button><h2 id="gtitle"></h2></div>
+ <div class="card"><div id="gdesc"></div><div class="tip" id="gbest"></div></div>
+ <div class="col"><button class="pri" id="bPlay">▶ Play</button><button id="bRules">📖 Rules</button><button id="bGset">🎚 Game settings</button><button data-back>← Main menu</button></div></section>
+<section id="s-rules" class="scr hidden"><div class="top"><button data-back>←</button><h2 id="rtitle"></h2></div><div class="card" id="rtext"></div></section>
+<section id="s-gset" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game settings</h2></div><div class="card"><div class="set">
+ <label data-m="classic mastermind hotcold copy memory">Cans in the row <select id="gLen" data-g="len"></select></label>
+ <label data-m="classic mastermind hotcold">Attempt limit <select data-g="limit"><option value="0">No limit</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select></label>
+ <label data-m="classic mastermind hotcold">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+ <label data-m="copy">Rounds <select data-g="rounds"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
+ <label data-m="memory">Starting show time <select data-g="show"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option></select></label>
+ </div></div></section>
+<section id="s-set" class="scr hidden"><div class="top"><button data-back>←</button><h2>Settings</h2></div><div class="card"><div class="set">
+ <label>Language (voice &amp; feedback)<select data-k="lang"><option value="auto">Phone language (en / fr / es)</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+ <label>Camera<select data-k="cam"><option value="user">Front (selfie)</option><option value="environment">Back</option></select></label>
+ <label>Detail <select data-k="res" data-n><option value="640">640</option><option value="960">960</option><option value="1280">1280</option></select></label>
+ <label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
+ <label class="c"><input type="checkbox" data-k="mirror"> Mirror the camera view</label>
+ <label class="c"><input type="checkbox" data-k="flip"> Position 1 = right side of camera image</label>
+ <label class="c"><input type="checkbox" data-k="showCam"> Show camera view while playing</label>
+ <label class="c"><input type="checkbox" data-k="voice"> Voice</label>
+ <label class="c"><input type="checkbox" data-k="sound"> Sound effects</label></div></div>
+ <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
+<section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
+ <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause).</p></div></section>
+<section id="s-play" class="scr hidden">
+ <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
+ <div id="grid">
+  <div id="left"><div id="camwrap"><div id="cam"><div id="feed"><video id="video" playsinline muted autoplay></video><canvas id="ov"></canvas></div><div id="hint">Tap “Start camera”. Line the cans up so every tag faces the phone.</div></div><div id="bar"><div id="prog"></div></div><div id="status">Camera off</div></div></div>
+  <div id="right">
+   <div class="card"><div id="target"></div><div id="big">–</div><div id="sub"></div><div class="cur" id="cur"></div></div>
+   <div class="row" style="margin-bottom:10px"><button class="pri" id="btnRand">🎲 New game</button><button class="so" id="btnScan">📷 Scan secret</button><button id="btnCam">Start camera</button><button id="btnNow">Score now</button></div>
+   <div class="card so"><div class="row"><span class="tip" style="flex:1">Secret: <span id="secret">not set</span></span><button id="btnReveal" style="flex:0 0 auto">Reveal</button><button id="btnRetry" style="flex:0 0 auto">Retry</button></div></div>
+   <div class="card so"><b>Attempts</b><ol id="hist"></ol><div class="tip" id="noHist">No attempts yet.</div></div>
+  </div></div></section>
 </main>
 
 <script>
@@ -1393,16 +1377,16 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 (()=>{
 "use strict";
 const $=s=>document.querySelector(s);
-const K='matchcan.cfg2',K2='matchcan.stats2';
+const K='matchcan.cfg3',K2='matchcan.stats2';
 const DEF=[['Red','#e53935'],['Orange','#fb8c00'],['Yellow','#fdd835'],['Green','#43a047'],['Blue','#1e88e5'],['Purple','#8e24aa']];
-let cfg={mode:'classic',len:6,limit:10,timer:0,cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sound:true,hold:1500,res:960,showCam:true,colors:DEF.map(c=>c.slice())};
+let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sound:true,hold:1500,res:960,showCam:true,colors:DEF.map(c=>c.slice())};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
 let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
 const saveStats=()=>{try{localStorage.setItem(K2,JSON.stringify(stats));}catch(e){}};
-const LMAX=()=>cfg.mode==='mastermind'?5:6,LMIN=3;
-if(cfg.len>LMAX()||cfg.len<LMIN)cfg.len=cfg.mode==='mastermind'?4:6;
-const L=()=>cfg.len,P=()=>cfg.mode==='mastermind'?6:cfg.len;
+const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8}};
+for(const k in GD)cfg.g[k]=Object.assign({},GD[k],cfg.g[k]||{});
+const G=()=>cfg.g[cfg.mode],L=()=>G().len,P=()=>cfg.mode==='mastermind'?6:G().len;
 
 /* ---------- phrases / voice ---------- */
 const PH={
@@ -1447,7 +1431,9 @@ const MODE_HELP={classic:'Arrange the cans. The score is how many are in exactly
  hotcold:'No numbers. You only hear whether the new arrangement is warmer or colder than your previous one.'};
 
 /* ---------- render ---------- */
-function renderMeta(){$('#meta').textContent=state==='play'||state==='won'||state==='lost'?`Attempt ${hist.length}${cfg.limit?' / '+cfg.limit:''}`:'';}
+function renderMeta(){
+  $('#meta').textContent=state==='idle'||state==='secret'?'':cfg.mode==='copy'?`Round ${round} / ${G().rounds}`:cfg.mode==='memory'?`Level ${level}`:`Attempt ${hist.length}${G().limit?' / '+G().limit:''}`;
+}
 function renderSecret(){
   $('#secret').innerHTML=secret?(reveal?dots(secret):Array.from({length:secret.length},()=>'<i class="dot e"></i>').join('')):'not set';
   $('#btnReveal').textContent=reveal?'Hide':'Reveal';
@@ -1464,16 +1450,17 @@ function renderHist(){
 function renderCur(order){$('#cur').innerHTML=Array.from({length:L()},(_,i)=>order&&order[i]!=null?dot(order[i]):'<i class="dot e"></i>').join('');}
 function renderStats(){
   const k=`${cfg.mode}-${L()}`,s=stats[k]||{played:0,wins:0,best:null};
-  $('#stats').textContent=`This setup: ${s.played} played, ${s.wins} won, best ${s.best==null?'–':s.best+' attempts'}.`;
+  const b=s.best==null?'–':cfg.mode==='copy'?fmt(s.best):cfg.mode==='memory'?'level '+s.best:s.best+' attempts';
+  const el=$('#gbest');if(el)el.textContent=`${s.played} played · ${s.wins} won · best ${b}`;
 }
-function renderAll(){renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();$('#modeHelp').textContent=MODE_HELP[cfg.mode];}
+function renderAll(){renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();}
 
 /* ---------- game ---------- */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startTimer(){t0=performance.now();clearInterval(tInt);tInt=setInterval(updTimer,250);updTimer();}
 function updTimer(){
   const s=(performance.now()-t0)/1000;
-  if(cfg.timer){const rem=cfg.timer*60-s;if(rem<=0){endGame(false,'time');return;}$('#timer').textContent=fmt(rem);$('#timer').style.color=rem<15?'var(--bad)':'';}
+  if(G().timer){const rem=G().timer*60-s;if(rem<=0){endGame(false,'time');return;}$('#timer').textContent=fmt(rem);$('#timer').style.color=rem<15?'var(--bad)':'';}
   else $('#timer').textContent=fmt(s);
 }
 function resetGame(){
@@ -1481,20 +1468,21 @@ function resetGame(){
   setBig('–');setSub('Choose a new game to begin.');renderAll();
 }
 function newGame(kind){
-  clearInterval(tInt);hist=[];prevE=null;reveal=false;$('#timer').textContent='';handled=lastOrder?lastOrder.join(''):null;
+  clearInterval(tInt);hist=[];prevE=null;reveal=false;$('#timer').textContent='';handled=lastOrder?lastOrder.join(''):null;clearTimeout(pT);
+  if(cfg.mode==='copy'||cfg.mode==='memory'){cfg.mode==='copy'?startCopy():startMemory();renderAll();if(!running)startCam();return;}
   if(kind==='random'){secret=shuffle([...Array(P()).keys()]).slice(0,L());state='play';startTimer();setBig('Ready');setSub(ph('ready'));say(ph('ready'));beep([[520,.12]]);}
   else{secret=null;state='secret';setBig('🔒');setSub(ph('show'));say(ph('show'));}
   renderAll();if(!running)startCam();
 }
 function endGame(win,why){
   clearInterval(tInt);state=win?'won':'lost';reveal=true;
-  const k=`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
-  s.played++;if(win){s.wins++;if(s.best==null||hist.length<s.best)s.best=hist.length;}saveStats();
+  record(win,win?hist.length:null);
   if(win){setBig('🎉 '+(cfg.mode==='hotcold'?'':`${L()} / ${L()}`),'var(--ok)');setSub(`${ph('win')} (${hist.length})`);say(ph('win'));beep([[523,.12],[659,.12],[784,.12],[1047,.3]]);buzz([200,80,200,80,400]);}
   else{const m=ph(why==='time'?'time':'tries');setBig(m,'var(--bad)');setSub('Secret revealed below. Retry or start a new game.');say(m);beep([[300,.25],[220,.4]]);buzz(400);}
   renderAll();
 }
 function handle(order){
+  if(cfg.mode==='copy')return handleCopy(order);if(cfg.mode==='memory')return handleMemory(order);
   if(state==='secret'){
     secret=order.slice();state='play';reveal=false;hist=[];prevE=null;startTimer();
     setBig('Locked 🔒');setSub(ph('saved'));say(ph('saved'));beep([[600,.12]]);buzz(100);renderAll();return;
@@ -1515,7 +1503,7 @@ function handle(order){
     beep(tag==='warmer'?[[600,.1],[800,.15]]:tag==='colder'?[[500,.1],[320,.15]]:[[440,.15]]);
   }
   buzz(60);
-  if(cfg.limit&&hist.length>=cfg.limit)endGame(false,'tries');
+  if(G().limit&&hist.length>=G().limit)endGame(false,'tries');
 }
 
 /* ---------- camera ---------- */
@@ -1547,8 +1535,8 @@ function tick(t){
   const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,cfg.res/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
   if(work.width!==w||work.height!==h){work.width=ov.width=w;work.height=ov.height=h;$('#cam').style.aspectRatio=vw+'/'+vh;}
   wctx.drawImage(video,0,0,w,h);
-  let ms=[];try{ms=det.detect(wctx.getImageData(0,0,w,h));}catch(e){}
-  const pool=P(),n=L(),found=new Map();
+  let ms=[];try{img=wctx.getImageData(0,0,w,h);ms=det.detect(img);}catch(e){}
+  const pool=detecting?6:P(),n=detecting?6:L(),found=new Map();
   for(const m of ms){
     if(m.id<0||m.id>=pool)continue;
     const cx=m.corners.reduce((a,p)=>a+p.x,0)/4,cy=m.corners.reduce((a,p)=>a+p.y,0)/4,o=found.get(m.id);
@@ -1570,6 +1558,11 @@ function tick(t){
   $('#status').textContent=full?`All ${n} cans visible`:list.length>n?`Too many cans in view (${list.length}) – set ${list.length-n} aside`:`Seeing ${list.length} of ${n}`+(missing.length?` · missing ${missing.join(', ')}`:'');
   renderCur(order);
 
+  if(detecting){
+    if(full){list.forEach(m=>{const s=sample(img,m);if(s)(detAcc[m.id]=detAcc[m.id]||[]).push(s);});if(++detN>=8)finishDetect();}
+    else{detN=0;detAcc={};}
+    return;
+  }
   const HOLD=cfg.hold;
   if(full){
     lostSince=0;const sig=order.join('');
@@ -1583,29 +1576,119 @@ function tick(t){
   }
 }
 
-/* ---------- settings wiring ---------- */
-function buildLen(){
-  const s=$('#lenSel');s.innerHTML='';for(let i=LMIN;i<=LMAX();i++){const o=document.createElement('option');o.value=i;o.textContent=i+' cans'+(cfg.mode==='mastermind'?' (of 6)':'');s.appendChild(o);}
-  s.value=cfg.len;
+/* ---------- extra games ---------- */
+let img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
+function record(win,score){
+  const k=`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
+  s.played++;if(win)s.wins++;
+  if(score!=null&&(s.best==null||(cfg.mode==='memory'?score>s.best:score<s.best)))s.best=score;saveStats();
 }
-function applyView(){$('#feed').classList.toggle('mir',cfg.mirror);$('#camwrap').classList.toggle('hidden',!cfg.showCam);$('#grid').style.gridTemplateColumns=cfg.showCam?'':'1fr';}
+const rnd=()=>shuffle([...Array(P()).keys()]);
+function showTarget(vis){$('#target').innerHTML=target?(vis?dots(target):target.map(()=>'<i class="dot e"></i>').join('')):'';}
+function startCopy(){round=1;target=rnd();state='play';startTimer();showTarget(true);setBig('Round 1 / '+G().rounds);setSub('Copy this pattern');}
+function handleCopy(order){
+  if(state!=='play')return;
+  if(order.join()!==target.join()){setSub('Not yet – keep going');beep([[260,.1]]);return;}
+  beep([[660,.1],[880,.12]]);
+  if(round>=G().rounds){const s=(performance.now()-t0)/1000;clearInterval(tInt);state='won';record(true,Math.round(s));
+    setBig('🎉 '+fmt(s),'var(--ok)');setSub(ph('win'));say(ph('win'));buzz([200,80,200]);renderStats();return;}
+  round++;let n2;do{n2=rnd();}while(n2.join()===order.join());target=n2;showTarget(true);renderMeta();
+  setBig(`Round ${round} / ${G().rounds}`);setSub('Copy this pattern');
+}
+function startMemory(){level=1;lives=3;memRound();}
+function memRound(){
+  target=rnd();phase='show';state='play';clearTimeout(pT);renderMeta();
+  const secs=Math.max(2,G().show-(level-1));showTarget(true);setBig(`Level ${level}`);setSub('Memorise!  '+'❤'.repeat(lives));
+  pT=setTimeout(()=>{phase='guess';showTarget(false);setBig('?');setSub('Rebuild it!  '+'❤'.repeat(lives));handled=lastOrder?lastOrder.join(''):null;},secs*1000);
+}
+function handleMemory(order){
+  if(state!=='play'||phase!=='guess')return;
+  let e=0;order.forEach((id,i)=>{if(id===target[i])e++;});phase='wait';showTarget(true);
+  if(e===L()){level++;setBig('✔','var(--ok)');setSub('Correct!');beep([[660,.1],[880,.15]]);buzz(80);pT=setTimeout(memRound,1500);return;}
+  lives--;setBig(`${e} of ${L()}`,'var(--bad)');beep([[300,.2]]);buzz(200);
+  if(lives<=0){state='lost';record(false,level-1);setSub(`Game over – ${level-1} level(s) cleared`);say(ph('tries'));renderStats();return;}
+  setSub('Wrong – '+'❤'.repeat(lives)+' left');pT=setTimeout(memRound,2500);
+}
+/* ---------- colour detection ---------- */
+const CN={fr:{Red:'Rouge',Orange:'Orange',Yellow:'Jaune',Green:'Vert',Blue:'Bleu',Purple:'Violet',Pink:'Rose',Teal:'Turquoise',Brown:'Brun',White:'Blanc',Black:'Noir',Grey:'Gris'},es:{Red:'Rojo',Orange:'Naranja',Yellow:'Amarillo',Green:'Verde',Blue:'Azul',Purple:'Morado',Pink:'Rosa',Teal:'Turquesa',Brown:'Marrón',White:'Blanco',Black:'Negro',Grey:'Gris'}};
+const cn=k=>(CN[lang()]||{})[k]||k;
+function nameColor(r,g,b){
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx/255,s=mx?(mx-mn)/mx:0;let h=0;
+  if(mx!==mn){const d=mx-mn;h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;}
+  if(v<.2)return'Black';if(s<.2)return v>.75?'White':'Grey';
+  if(h<15||h>=345)return'Red';if(h<40)return v<.6?'Brown':'Orange';if(h<70)return'Yellow';if(h<165)return'Green';
+  if(h<200)return'Teal';if(h<255)return'Blue';if(h<290)return'Purple';return'Pink';
+}
+function sample(im,m){
+  const c=m.c,side=Math.hypot(c[1].x-c[0].x,c[1].y-c[0].y),py=Math.min(...c.map(p=>p.y))-side*.55,r=Math.max(2,side*.18),R=[],Gc=[],B=[];
+  for(let y=Math.round(py-r);y<=py+r;y++)for(let x=Math.round(m.cx-r);x<=m.cx+r;x++){
+    if(x<0||y<0||x>=im.width||y>=im.height)continue;const i=(y*im.width+x)*4;R.push(im.data[i]);Gc.push(im.data[i+1]);B.push(im.data[i+2]);}
+  if(!R.length)return null;const md=a=>a.sort((p,q)=>p-q)[a.length>>1];return[md(R),md(Gc),md(B)];
+}
+function finishDetect(){
+  const md=a=>a.sort((p,q)=>p-q)[a.length>>1],names=[];
+  for(let i=0;i<6;i++){const a=detAcc[i];if(!a||!a.length)continue;const c=[0,1,2].map(k=>md(a.map(x=>x[k])));
+    const nm=nameColor(...c);names.push(nm);cfg.colors[i]=[cn(nm),'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')];}
+  detecting=false;save();buildColors();beep([[600,.12],[800,.15]]);
+  const dup=names.filter((x,i)=>names.indexOf(x)!==i);
+  $('#detMsg').textContent=dup.length?`Done, but some cans look alike (${[...new Set(dup)].join(', ')}). Edit by hand or use more different colours.`:'Done! Tap a swatch or name to adjust.';
+}
+function buildColors(){
+  $('#colors').innerHTML=cfg.colors.map((c,i)=>`<div class="cr"><b>${i}</b><input type="color" value="${c[1]}" data-ci="${i}"><input type="text" value="${c[0]}" data-cn="${i}"></div>`).join('');
+}
+/* ---------- screens ---------- */
+const GAMES={classic:{i:'🎯',n:'Classic',d:'How many cans are in the right place?'},mastermind:{i:'🔐',n:'Mastermind',d:'Right place and wrong place pegs.'},hotcold:{i:'🔥',n:'Hot / Cold',d:'Only warmer or colder – no numbers.'},copy:{i:'⏱️',n:'Copy the Pattern',d:'Match the colours on screen, race the clock.'},memory:{i:'🧠',n:'Memory',d:'Memorise the pattern, then rebuild it.'}};
+const RULES={classic:'A secret order of cans is chosen (randomly, or scanned in by another player). Arrange your cans in a row and hold still: the app tells you how many are in exactly the right position. Find the full order before you run out of attempts or time.',
+ mastermind:'The secret uses some of the six cans. Place that many in the row and set the others aside, out of view. Green pegs mean the right can in the right place; white rings mean the right can in the wrong place.',
+ hotcold:'No numbers here. After each guess you only hear warmer, colder or same compared with your previous guess. Reach a perfect match to win.',
+ copy:'A colour pattern appears on screen. Arrange the cans to match it as fast as you can. Complete every round to set your best time.',
+ memory:'A pattern is shown for a few seconds, then hidden. Rebuild it from memory. Each level shows it for a shorter time. You have three lives.'};
+const MAKERWORLD='https://makerworld.com/en/@PlasticKraken',MODEL_URL='';
+const mountCam=s=>$(s).appendChild($('#camwrap'));
+function exitPlay(){clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
+function fillG(){
+  const mx=cfg.mode==='mastermind'?5:6;
+  $('#gLen').innerHTML=Array.from({length:mx-2},(_,i)=>`<option value="${i+3}">${i+3} cans${cfg.mode==='mastermind'?' (of 6)':''}</option>`).join('');
+  document.querySelectorAll('[data-g]').forEach(el=>{const v=G()[el.dataset.g];if(v!=null)el.value=v;});
+  document.querySelectorAll('#s-gset [data-m]').forEach(l=>l.classList.toggle('hidden',!l.dataset.m.split(' ').includes(cfg.mode)));
+}
+function show(id){
+  if(curS==='play'&&id!=='play')exitPlay();
+  if(curS==='pieces'&&id!=='pieces'){detecting=false;stopCam();}
+  curS=id;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('hidden',s.id!=='s-'+id));
+  const g=GAMES[cfg.mode];
+  if(id==='gmenu'){$('#gtitle').textContent=g.i+' '+g.n;$('#gdesc').textContent=g.d;renderStats();}
+  if(id==='rules'){$('#rtitle').textContent=g.n+' – rules';$('#rtext').textContent=RULES[cfg.mode];}
+  if(id==='gset')fillG();
+  if(id==='pieces'){mountCam('#pcam');buildColors();applyView();}
+  if(id==='play'){mountCam('#left');$('#s-play').dataset.mode=cfg.mode;$('#ptitle').textContent=g.n;applyView();renderAll();setBig('–');setSub('');$('#target').innerHTML='';}
+  scrollTo(0,0);
+}
+function go(id){history.pushState({s:id},'');show(id);}
+addEventListener('popstate',e=>show((e.state&&e.state.s)||'menu'));
+function applyView(){
+  $('#feed').classList.toggle('mir',cfg.mirror);
+  const hide=!cfg.showCam&&curS==='play';$('#camwrap').classList.toggle('hidden',hide);$('#grid').style.gridTemplateColumns=hide?'1fr':'';
+}
 function sync(){document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!cfg[k];else el.value=cfg[k];});}
-function onCfg(k){
-  if(k==='mode'){cfg.len=cfg.mode==='mastermind'?4:6;buildLen();resetGame();}
-  else if(k==='len'||k==='limit'||k==='timer')resetGame();
-  else if(k==='cam'){cfg.mirror=cfg.flip=cfg.cam==='user';sync();applyView();if(running)startCam();}
-  else if(k==='mirror'||k==='showCam')applyView();
-  renderAll();
-}
-buildLen();sync();
+sync();
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('change',()=>{
-  const k=el.dataset.k;let v=el.type==='checkbox'?el.checked:el.value;if(el.hasAttribute('data-n'))v=+v;cfg[k]=v;onCfg(k);save();}));
-$('#colors').innerHTML=cfg.colors.map((c,i)=>`<div class="cr"><b>${i}</b><input type="color" value="${c[1]}" data-ci="${i}"><input type="text" value="${c[0]}" data-cn="${i}"></div>`).join('');
+  const k=el.dataset.k;let v=el.type==='checkbox'?el.checked:el.value;if(el.hasAttribute('data-n'))v=+v;cfg[k]=v;
+  if(k==='cam'){cfg.mirror=cfg.flip=v==='user';sync();if(running)startCam();}
+  applyView();save();}));
+document.querySelectorAll('[data-g]').forEach(el=>el.addEventListener('change',()=>{G()[el.dataset.g]=+el.value;save();}));
 $('#colors').addEventListener('input',e=>{
-  const t=e.target;if(t.dataset.ci!=null)cfg.colors[+t.dataset.ci][1]=t.value;else if(t.dataset.cn!=null)cfg.colors[+t.dataset.cn][0]=t.value;
-  save();renderAll();
+  const t=e.target;if(t.dataset.ci!=null)cfg.colors[+t.dataset.ci][1]=t.value;else if(t.dataset.cn!=null)cfg.colors[+t.dataset.cn][0]=t.value;save();
 });
-$('#btnStats').onclick=()=>{stats={};saveStats();renderStats();};
+$('#games').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="gb" data-game="${k}"><span>${g.i}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('');
+$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(!b)return;cfg.mode=b.dataset.game;save();go('gmenu');});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>history.back());
+$('#bSet').onclick=()=>go('set');$('#bAbout').onclick=()=>go('about');$('#bPieces').onclick=()=>go('pieces');
+$('#bRules').onclick=()=>go('rules');$('#bGset').onclick=()=>go('gset');
+$('#bPlay').onclick=()=>{go('play');newGame('random');};
+$('#bStats').onclick=()=>{stats={};saveStats();};
+$('#btnDetect').onclick=()=>{detecting=true;detN=0;detAcc={};if(!running)startCam();$('#detMsg').textContent='Looking for all 6 tags… hold the cans still.';};
+$('#lMW').href=MAKERWORLD;$('#pModel').classList.toggle('hidden',!MODEL_URL);$('#lModel').href=MODEL_URL||'#';
 $('#btnRand').onclick=()=>newGame('random');
 $('#btnScan').onclick=()=>newGame('scan');
 $('#btnCam').onclick=()=>running?stopCam():startCam();
@@ -1618,7 +1701,8 @@ $('#btnNow').onclick=()=>{
   if(!lastOrder){setSub(`Need all ${L()} cans visible to score.`);return;}
   handled=lastOrder.join('');handle(lastOrder);
 };
-applyView();renderAll();
+function endSplash(){if(splashDone)return;splashDone=true;const s=$('#splash');s.classList.add('out');setTimeout(()=>s.remove(),700);history.replaceState({s:'menu'},'');show('menu');}
+$('#splash').onclick=endSplash;setTimeout(endSplash,2500);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
