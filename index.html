@@ -27,7 +27,8 @@ button:active{filter:brightness(1.2)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>button{flex:1 1 130px}
 #cam{position:relative;width:100%;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
-#feed{position:absolute;inset:0}
+#feed{position:absolute;left:0;top:0;width:100%;height:100%}
+.ghost{position:absolute;left:-9999px;top:0;width:320px;pointer-events:none}
 #feed.mir{transform:scaleX(-1)}
 #feed video,#feed canvas{position:absolute;inset:0;width:100%;height:100%}
 #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:16px}
@@ -105,21 +106,21 @@ a{color:var(--acc)}
  <label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
  <label class="c"><input type="checkbox" data-k="mirror"> Mirror the camera view</label>
  <label class="c"><input type="checkbox" data-k="flip"> Position 1 = right side of camera image</label>
- <label class="c"><input type="checkbox" data-k="showCam"> Show camera view while playing</label>
+ <label>Camera view while playing<select data-k="view"><option value="band">Band – follows the tags</option><option value="full">Full image</option><option value="hidden">Hidden – dots only</option></select></label>
  <label class="c"><input type="checkbox" data-k="voice"> Voice</label>
  <label class="c"><input type="checkbox" data-k="sound"> Sound effects</label></div></div>
  <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
 <section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
  <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
-<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause).</p></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.1</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause).</p></div></section>
 <section id="s-play" class="scr hidden">
  <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
  <div id="grid">
-  <div id="left"><div id="camwrap"><div id="cam"><div id="feed"><video id="video" playsinline muted autoplay></video><canvas id="ov"></canvas></div><div id="hint">Tap “Start camera”. Line the cans up so every tag faces the phone.</div></div><div id="bar"><div id="prog"></div></div><div id="status">Camera off</div></div></div>
+  <div id="left"><div id="camwrap"><div id="cam"><div id="feed"><video id="video" playsinline muted autoplay></video><canvas id="ov"></canvas></div><div id="hint">Tap “Start camera”. Line the cans up so every tag faces the phone.</div></div></div><div id="bar"><div id="prog"></div></div><div id="status">Camera off</div></div>
   <div id="right">
    <div class="card"><div id="target"></div><div id="big">–</div><div id="sub"></div><div class="cur" id="cur"></div></div>
    <div class="row" style="margin-bottom:10px"><button class="pri" id="btnRand">🎲 New game</button><button class="so" id="btnScan">📷 Scan secret</button><button id="btnCam">Start camera</button><button id="btnNow">Score now</button></div>
-   <div class="card so"><div class="row"><span class="tip" style="flex:1">Secret: <span id="secret">not set</span></span><button id="btnReveal" style="flex:0 0 auto">Reveal</button><button id="btnRetry" style="flex:0 0 auto">Retry</button></div></div>
+   <div class="card so"><div class="tip">Secret: <span id="secret">not set</span></div><div class="row" style="margin-top:8px"><button id="btnReveal">Reveal</button><button id="btnRetry">Retry</button></div></div>
    <div class="card so"><b>Attempts</b><ol id="hist"></ol><div class="tip" id="noHist">No attempts yet.</div></div>
   </div></div></section>
 </main>
@@ -1379,7 +1380,7 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 const $=s=>document.querySelector(s);
 const K='matchcan.cfg3',K2='matchcan.stats2';
 const DEF=[['Red','#e53935'],['Orange','#fb8c00'],['Yellow','#fdd835'],['Green','#43a047'],['Blue','#1e88e5'],['Purple','#8e24aa']];
-let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sound:true,hold:1500,res:960,showCam:true,colors:DEF.map(c=>c.slice())};
+let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sound:true,hold:1500,res:960,view:'band',colors:DEF.map(c=>c.slice())};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
 let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
@@ -1533,9 +1534,17 @@ function tick(t){
   if(t-lastT<90||video.readyState<2||!video.videoWidth)return;
   lastT=t;
   const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,cfg.res/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
-  if(work.width!==w||work.height!==h){work.width=ov.width=w;work.height=ov.height=h;$('#cam').style.aspectRatio=vw+'/'+vh;}
-  wctx.drawImage(video,0,0,w,h);
-  let ms=[];try{img=wctx.getImageData(0,0,w,h);ms=det.detect(img);}catch(e){}
+  VW=vw;VH=vh;if(ov.width!==w||ov.height!==h){ov.width=w;ov.height=h;applyBand();}
+  let ox=0,oy=0,fx=1,cw=w,ch=h;
+  const useBand=band&&cfg.view!=='full'&&!detecting&&(++scanN%10!==0);
+  if(useBand){
+    const sx0=band.x*vw,sy0=band.y*vh,sw=band.w*vw,sh=band.h*vh;
+    cw=Math.round(Math.min(sw,cfg.res));ch=Math.max(8,Math.round(cw*sh/sw));fx=(sw/cw)*(w/vw);ox=sx0*w/vw;oy=sy0*h/vh;
+    if(work.width!==cw||work.height!==ch){work.width=cw;work.height=ch;}
+    wctx.drawImage(video,sx0,sy0,sw,sh,0,0,cw,ch);
+  }else{if(work.width!==w||work.height!==h){work.width=w;work.height=h;}wctx.drawImage(video,0,0,w,h);}
+  let ms=[];try{img=wctx.getImageData(0,0,work.width,work.height);ms=det.detect(img);}catch(e){}
+  if(useBand)ms.forEach(m=>{m.corners=m.corners.map(p=>({x:ox+p.x*fx,y:oy+p.y*fx}));});
   const pool=detecting?6:P(),n=detecting?6:L(),found=new Map();
   for(const m of ms){
     if(m.id<0||m.id>=pool)continue;
@@ -1545,6 +1554,7 @@ function tick(t){
   const list=[...found.values()].sort((a,b)=>cfg.flip?b.cx-a.cx:a.cx-b.cx);
   const full=list.length===n,order=full?list.map(m=>m.id):null;
   lastOrder=order;
+  if(curS==='play'&&cfg.view!=='full'&&!detecting)trackBand(list,full,w,h,t);
 
   octx.clearRect(0,0,w,h);octx.font=`bold ${Math.round(w/14)}px system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
   list.forEach((m,i)=>{
@@ -1577,7 +1587,7 @@ function tick(t){
 }
 
 /* ---------- extra games ---------- */
-let img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
+let band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
 function record(win,score){
   const k=`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
   s.played++;if(win)s.wins++;
@@ -1645,7 +1655,26 @@ const RULES={classic:'A secret order of cans is chosen (randomly, or scanned in 
  memory:'A pattern is shown for a few seconds, then hidden. Rebuild it from memory. Each level shows it for a shorter time. You have three lives.'};
 const MAKERWORLD='https://makerworld.com/en/@PlasticKraken',MODEL_URL='';
 const mountCam=s=>$(s).appendChild($('#camwrap'));
-function exitPlay(){clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
+function trackBand(list,full,w,h,t){
+  if(list.length)seenT=t;
+  if(!full){if(band&&t-seenT>3000){band=null;applyBand();}return;}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,s=0;
+  list.forEach(m=>{m.c.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);});s+=Math.hypot(m.c[1].x-m.c[0].x,m.c[1].y-m.c[0].y);});
+  s/=list.length;
+  const bh=Math.min(h,3.5*s),bw=Math.min(w,Math.max(x1-x0+3*s,2*bh)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const nb={x:Math.max(0,Math.min(w-bw,cx-bw/2))/w,y:Math.max(0,Math.min(h-bh,cy-bh/2))/h,w:bw/w,h:bh/h};
+  if(!band)band=nb;else for(const k in nb)band[k]+=(nb[k]-band[k])*.2;
+  applyBand();
+}
+function applyBand(){
+  const cam=$('#cam'),f=$('#feed');if(!VW)return;
+  const b=curS==='play'&&cfg.view==='band'&&!detecting?band:null;
+  if(!b){cam.style.aspectRatio=VW+'/'+VH;Object.assign(f.style,{width:'100%',height:'100%',left:'0',top:'0'});return;}
+  const bx=cfg.mirror?1-b.x-b.w:b.x;
+  cam.style.aspectRatio=(b.w*VW)+'/'+(b.h*VH);
+  Object.assign(f.style,{width:100/b.w+'%',height:100/b.h+'%',left:-bx/b.w*100+'%',top:-b.y/b.h*100+'%'});
+}
+function exitPlay(){band=null;clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
 function fillG(){
   const mx=cfg.mode==='mastermind'?5:6;
   $('#gLen').innerHTML=Array.from({length:mx-2},(_,i)=>`<option value="${i+3}">${i+3} cans${cfg.mode==='mastermind'?' (of 6)':''}</option>`).join('');
@@ -1668,13 +1697,15 @@ function go(id){history.pushState({s:id},'');show(id);}
 addEventListener('popstate',e=>show((e.state&&e.state.s)||'menu'));
 function applyView(){
   $('#feed').classList.toggle('mir',cfg.mirror);
-  const hide=!cfg.showCam&&curS==='play';$('#camwrap').classList.toggle('hidden',hide);$('#grid').style.gridTemplateColumns=hide?'1fr':'';
+  const hid=cfg.view==='hidden'&&curS==='play';
+  $('#camwrap').classList.toggle('ghost',hid);$('#grid').style.gridTemplateColumns=hid?'1fr':'';
+  applyBand();
 }
 function sync(){document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!cfg[k];else el.value=cfg[k];});}
 sync();
 document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('change',()=>{
   const k=el.dataset.k;let v=el.type==='checkbox'?el.checked:el.value;if(el.hasAttribute('data-n'))v=+v;cfg[k]=v;
-  if(k==='cam'){cfg.mirror=cfg.flip=v==='user';sync();if(running)startCam();}
+  if(k==='cam'){cfg.mirror=cfg.flip=v==='user';sync();band=null;if(running)startCam();}
   applyView();save();}));
 document.querySelectorAll('[data-g]').forEach(el=>el.addEventListener('change',()=>{G()[el.dataset.g]=+el.value;save();}));
 $('#colors').addEventListener('input',e=>{
