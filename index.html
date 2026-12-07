@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101418">
+<meta name="theme-color" content="#07041a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -80,9 +80,46 @@ input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
 a{color:var(--acc)}
 #s-play[data-mode=copy] .so,#s-play[data-mode=memory] .so{display:none}
 #target{text-align:center;font-size:clamp(20px,5vw,34px);min-height:1.6em}
+
+:root{--bg:#07041a;--card:#120b2e;--fg:#f4f0ff;--mut:#a99ed6;--ok:#b6ff3b;--warn:#ffe600;--bad:#ff3d6e;--acc:#18f0ff;--pk:#ff2bd6}
+html{background:#07041a}
+body{background:radial-gradient(1000px 520px at 50% -8%,#2a0f5e,transparent 62%),linear-gradient(#07041a,#0d0626);min-height:100vh}
+body::before{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:42vh;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#18f0ff26),repeating-linear-gradient(90deg,#ff2bd633 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,#ff2bd633 0 1px,transparent 1px 44px);transform:perspective(260px) rotateX(58deg);transform-origin:bottom}
+h1,h2,.sn,#big,#timer,button{text-transform:uppercase;letter-spacing:.05em}
+h1,h2{font-weight:900;color:#fff;text-shadow:0 0 8px var(--pk),0 0 22px var(--pk)}
+.card,details{background:#120b2eee;border:1px solid #ff2bd655;box-shadow:0 0 16px #ff2bd62a,inset 0 0 18px #18f0ff10}
+button{background:#1b1244;border:1px solid #18f0ff88;box-shadow:0 0 10px #18f0ff33;font-weight:700;transition:transform .08s,box-shadow .15s}
+button:active{transform:scale(.95);box-shadow:0 0 20px #18f0ff;filter:none}
+button.pri{background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:0;box-shadow:0 0 18px #ff2bd699}
+.gb{--c:#18f0ff;background:#120b2eee;border:1px solid var(--c);box-shadow:0 0 12px var(--c),inset 0 0 14px #ffffff0a;animation:rise .5s both}
+.gb b{color:var(--c);text-shadow:0 0 8px var(--c)}
+.gb:nth-child(2){--c:#ff2bd6;animation-delay:.06s}.gb:nth-child(3){--c:#b6ff3b;animation-delay:.12s}.gb:nth-child(4){--c:#ffe600;animation-delay:.18s}.gb:nth-child(5){--c:#ff8a00;animation-delay:.24s}
+select,input[type=text]{background:#0b0722;border:1px solid #18f0ff66}
+.dot{border:2px solid #ffffff66}
+#cam{border:1px solid #18f0ff66;box-shadow:0 0 14px #18f0ff55}
+#prog{background:linear-gradient(90deg,var(--acc),var(--ok));box-shadow:0 0 10px var(--ok)}
+#big{color:var(--acc);text-shadow:0 0 12px currentColor,0 0 30px currentColor}
+#timer{color:var(--warn);text-shadow:0 0 10px var(--warn)}
+#timer.low{color:var(--bad);animation:pulse .5s infinite alternate}
+#hist .r{text-shadow:0 0 8px var(--acc)}
+#hist li{border-color:#ff2bd633}
+.scr{animation:rise .35s both}
+#splash{background:radial-gradient(circle at 50% 40%,#2a0f5e,#07041a 70%)}
+#splash .lg,.mh .lg{filter:drop-shadow(0 0 12px #ff2bd6)}
+.sn{color:#fff;text-shadow:0 0 10px var(--acc),0 0 30px var(--pk)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+.lit .dot{animation:dp .35s both}.lit .dot:nth-child(2){animation-delay:.05s}.lit .dot:nth-child(3){animation-delay:.1s}.lit .dot:nth-child(4){animation-delay:.15s}.lit .dot:nth-child(5){animation-delay:.2s}.lit .dot:nth-child(6){animation-delay:.25s}
+@keyframes dp{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:none}}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pulse{to{opacity:.45}}
+body.noanim *,body.noanim *::before{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <div id="splash"><svg class="lg" viewBox="0 0 283 324"><use href="#logo"/></svg><div class="st">PlasticKraken presents</div><div class="sn">Match Can</div></div>
 <svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 283 324"><path d="M0.1 208.8C0.2 145.4 0.5 94.5 0.8 95.7C1.8 99.0 4.7 102.0 7.0 102.0C9.8 102.0 13.3 98.3 12.5 96.2C6.4 81.4 22.7 69.7 33.5 81.0C40.0 87.8 37.1 97.8 20.1 128.5C5.7 154.3 1.8 167.9 3.9 185.1C6.2 203.3 17.9 217.2 29.0 215.0C31.5 214.5 37.4 214.1 42.1 214.0C52.6 214.0 57.0 213.2 57.0 211.4C57.0 209.8 55.4 209.5 54.5 211.0C53.5 212.7 47.4 212.1 45.7 210.2C43.2 207.5 43.5 205.2 46.0 207.5C48.2 209.5 52.7 208.9 53.6 206.5C54.5 204.1 59.9 208.6 62.1 213.4C69.3 229.9 61.1 252.9 47.0 255.5C34.6 257.8 33.7 246.6 46.0 244.0C53.6 242.4 57.3 239.4 59.4 233.3C62.1 225.4 61.3 214.3 58.1 215.5C57.2 215.9 50.7 216.6 43.5 217.1C28.4 218.2 21.9 219.9 14.7 224.9C-5.9 239.3 -1.9 272.7 21.8 283.8C28.9 287.1 42.9 287.6 49.2 284.7L53.0 283.0L53.0 276.6C53.0 262.9 58.8 251.3 71.8 239.4L79.5 232.2L79.5 223.4C79.4 213.2 76.7 206.3 70.8 201.5L67.5 198.9L70.7 200.4C72.4 201.3 74.2 202.4 74.5 203.0C76.0 205.5 79.6 203.5 87.4 195.8C95.8 187.5 95.8 187.5 93.4 192.1C92.2 194.7 88.4 199.2 85.1 202.2L79.1 207.6L80.6 211.9C81.4 214.2 82.1 219.0 82.3 222.6C82.4 226.1 82.9 229.0 83.4 229.0C85.5 229.0 102.7 210.2 105.5 204.8C109.0 198.1 109.4 198.0 107.5 204.2C104.4 214.7 98.9 221.6 83.5 234.6C64.9 250.3 59.3 259.6 58.3 276.0C56.9 299.2 68.3 317.1 88.0 322.6C91.8 323.6 85.1 323.8 46.2 323.9L0.0 324.0L0.1 208.8ZM107.7 322.5C126.1 317.5 139.0 300.2 139.0 280.5C139.0 266.5 129.9 257.2 120.9 262.0C116.8 264.2 119.2 270.8 124.7 272.4C130.0 274.0 130.1 285.8 124.9 293.0C115.7 305.7 96.1 302.0 92.0 286.9C89.0 276.0 93.6 270.3 116.5 256.4C126.2 250.5 134.5 242.4 138.5 234.8L141.5 229.1L144.5 234.8C148.9 243.1 157.9 251.5 170.4 258.8C190.1 270.4 195.0 277.8 190.5 288.8C184.2 303.6 165.4 305.1 157.3 291.3C153.3 284.4 153.8 273.8 158.3 272.4C166.1 270.0 166.1 261.0 158.3 261.0C144.4 261.0 139.7 281.5 149.0 300.7C154.3 311.5 163.7 319.4 175.0 322.4C180.1 323.8 177.6 323.9 141.5 323.9C106.1 323.9 103.0 323.7 107.7 322.5ZM193.6 323.0C223.9 317.0 235.8 274.4 214.4 248.3C212.5 246.0 205.7 239.6 199.2 234.1C184.3 221.4 177.6 212.7 175.5 203.4C175.0 201.3 176.3 202.7 179.9 208.1C184.5 215.1 198.0 229.0 200.1 229.0C200.6 229.0 201.0 226.1 201.0 222.5C201.0 218.8 201.7 214.3 202.7 211.9L204.3 207.8L198.6 202.8C193.7 198.4 188.0 190.8 188.0 188.5C188.0 188.1 189.9 189.9 192.2 192.5C194.5 195.1 198.6 199.0 201.4 201.2C206.2 205.1 206.3 205.1 208.4 203.2C212.6 199.3 215.8 198.4 211.8 202.2C206.0 207.6 203.6 213.9 203.5 223.8L203.5 232.1L211.6 239.5C224.6 251.4 228.8 259.4 229.9 274.4L230.5 283.3L236.0 285.2C247.9 289.4 264.0 285.2 272.5 275.9C284.7 262.3 284.9 242.2 272.9 228.5C266.8 221.6 253.1 217.1 237.5 217.0C234.2 217.0 229.8 216.6 227.7 216.1C223.3 215.1 222.0 216.9 222.0 223.8C222.0 235.1 226.3 241.2 236.1 243.7C244.4 245.8 247.1 248.4 245.2 252.4C243.4 256.5 233.9 256.7 229.0 252.7C217.0 243.1 215.2 213.3 226.2 207.1C228.5 205.8 229.0 205.8 230.5 207.3C232.4 209.3 234.3 209.4 237.1 208.0C239.5 206.7 239.6 208.2 237.2 210.3C235.1 212.2 229.9 212.5 228.3 210.9C227.5 210.1 227.0 210.1 226.5 211.0C225.2 213.0 226.8 213.4 241.4 214.0C249.2 214.4 256.2 215.0 256.9 215.4C258.5 216.5 266.0 211.8 270.2 207.2C279.5 196.9 282.3 178.3 277.4 159.3C275.6 152.0 270.5 141.4 260.6 124.0C252.7 110.0 247.5 98.0 246.5 91.4C244.5 77.8 262.9 71.1 270.5 82.7C272.3 85.4 272.6 89.3 271.5 95.7C270.9 99.3 271.0 99.9 273.0 101.0C276.3 102.8 279.9 101.4 281.5 97.7C282.7 94.9 282.9 110.1 283.0 209.2L283.0 324.0L236.2 323.9C209.3 323.8 191.2 323.4 193.6 323.0ZM54.5 189.6C44.0 184.8 39.7 177.3 39.2 162.9C38.6 148.3 39.7 144.1 49.5 124.0C58.8 104.9 60.7 98.1 58.9 90.3C52.0 59.1 10.2 56.8 0.9 87.0C0.5 88.4 0.1 69.4 0.1 44.8L0.0 0.0L67.2 0.1C125.5 0.1 133.7 0.3 128.5 1.5C83.6 11.4 63.6 55.2 80.5 106.4C87.6 128.1 89.5 131.7 95.1 134.1C100.2 136.3 104.4 139.8 100.5 138.7C93.5 136.6 91.3 136.8 89.1 139.5C86.4 143.1 86.4 145.7 89.5 152.9C93.0 161.3 93.5 165.8 91.6 172.3C86.9 188.6 69.5 196.7 54.5 189.6ZM208.5 190.7C199.3 187.2 193.0 179.9 191.0 170.8C189.8 164.8 190.4 160.5 193.6 153.1C196.6 146.4 196.7 142.1 193.9 139.1C191.7 136.8 191.6 136.8 183.4 138.5C180.6 139.1 180.6 139.1 182.5 137.5C183.6 136.5 186.4 134.9 188.8 133.8C193.8 131.5 194.6 130.0 201.5 109.5C213.4 74.5 210.7 46.7 193.4 24.7C185.1 14.0 168.9 4.3 155.1 1.5C149.4 0.4 157.2 0.2 215.8 0.1L283.0 0.0L282.9 44.2C282.9 79.3 282.6 87.9 281.7 85.5C273.5 64.7 250.4 58.7 234.4 73.2C226.3 80.7 223.6 86.9 224.2 97.4C224.6 105.6 224.9 106.3 232.8 122.2C242.8 142.3 244.3 147.4 244.3 160.5C244.3 173.0 242.1 179.0 235.0 185.3C227.9 191.7 216.8 193.9 208.5 190.7ZM80.8 184.6C88.9 179.5 93.2 169.0 87.2 169.0C80.0 169.0 72.5 164.7 69.5 158.9C67.2 154.6 67.7 147.6 71.0 136.1C75.5 120.7 74.9 113.4 68.9 110.9C63.5 108.7 61.2 112.6 65.6 116.6C68.7 119.5 68.7 119.5 60.9 135.5C49.7 158.5 49.0 174.6 58.8 183.8C64.3 188.9 73.5 189.3 80.8 184.6ZM223.0 185.0C234.3 176.9 233.6 157.1 221.0 132.6C215.5 122.0 214.8 117.7 218.1 116.0C220.8 114.5 220.3 110.6 217.2 110.2C215.8 110.0 213.9 110.9 211.9 113.0C208.9 116.0 208.8 116.4 209.2 122.3C209.5 125.7 210.9 132.3 212.3 137.0C214.9 145.6 215.4 148.8 215.2 154.9C214.9 161.5 204.6 169.0 195.8 169.0C192.4 169.0 192.1 171.4 194.9 176.8C200.1 186.9 214.4 191.1 223.0 185.0ZM108.3 169.0C104.5 166.7 102.0 162.3 102.0 158.0C102.0 152.9 106.0 154.5 112.0 162.1C118.3 170.1 116.3 173.9 108.3 169.0ZM167.0 169.3C167.0 167.0 174.9 157.0 177.7 155.7C184.1 152.8 181.8 164.2 175.1 168.7C171.1 171.4 167.0 171.7 167.0 169.3Z"/></symbol></svg>
 <main>
@@ -108,11 +145,11 @@ a{color:var(--acc)}
  <label class="c"><input type="checkbox" data-k="flip"> Position 1 = right side of camera image</label>
  <label>Camera view while playing<select data-k="view"><option value="band">Band – follows the tags</option><option value="full">Full image</option><option value="hidden">Hidden – dots only</option></select></label>
  <label class="c"><input type="checkbox" data-k="voice"> Voice</label>
- <label class="c"><input type="checkbox" data-k="sound"> Sound effects</label></div></div>
+ <label>Sound effects<select data-k="sfx"><option value="full">Full arcade</option><option value="subtle">Subtle</option><option value="off">Off</option></select></label><label class="c"><input type="checkbox" data-k="fx"> Visual effects (animations, confetti)</label></div></div>
  <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
 <section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
  <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
-<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.1</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause).</p></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.2</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause).</p></div></section>
 <section id="s-play" class="scr hidden">
  <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
  <div id="grid">
@@ -1380,7 +1417,7 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 const $=s=>document.querySelector(s);
 const K='matchcan.cfg3',K2='matchcan.stats2';
 const DEF=[['Red','#e53935'],['Orange','#fb8c00'],['Yellow','#fdd835'],['Green','#43a047'],['Blue','#1e88e5'],['Purple','#8e24aa']];
-let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sound:true,hold:1500,res:960,view:'band',colors:DEF.map(c=>c.slice())};
+let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sfx:'full',fx:true,hold:1500,res:960,view:'band',colors:DEF.map(c=>c.slice())};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
 let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
@@ -1406,11 +1443,16 @@ function say(t){
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
 /* ---------- sound / haptics ---------- */
 let ac=null;
-function beep(seq){
-  if(!cfg.sound)return;
+const WIN=[[523,.1],[659,.1],[784,.1],[1047,.12],[784,.08],[1047,.12],[1319,.35]];
+function beep(seq,extra){
+  const lv=cfg.sfx;if(lv==='off'||(extra&&lv!=='full'))return;
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
-    let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';
-      g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d;});}catch(e){}
+    const now=performance.now();if(!extra){if(now-lastB<120)return;lastB=now;}
+    const vol=lv==='full'?.14:.08,total=seq.reduce((a,s)=>a+s[1],0),sh=total<.45&&!extra?[1,1.059,1.122,1.189][Math.random()*4|0]:1,wave=extra?'square':['square','triangle','sawtooth'][Math.random()*3|0];
+    let tt=ac.currentTime;
+    seq.forEach(([f,d,f2])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=wave;o.frequency.setValueAtTime(f*sh,tt);if(f2)o.frequency.exponentialRampToValueAtTime(f2*sh,tt+d);
+      g.gain.setValueAtTime(vol*(wave==='sawtooth'?.6:1),tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(ac.destination);o.start(tt);o.stop(tt+d);tt+=d;});
+  }catch(e){}
 }
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -1422,9 +1464,9 @@ const work=document.createElement('canvas'),wctx=work.getContext('2d',{willReadF
 const det=new AR.Detector({dictionaryName:'ARUCO_4X4_1000',maxHammingDistance:2});
 
 const cname=i=>cfg.colors[i]?cfg.colors[i][0]:'#'+i;
-const dot=(i,c)=>`<i class="dot ${c||''}" style="${i==null?'':'background:'+cfg.colors[i][1]}" title="${i==null?'':cname(i)}"></i>`;
+const dot=(i,c)=>`<i class="dot ${c||''}" style="${i==null?'':'background:'+cfg.colors[i][1]+';box-shadow:0 0 10px '+cfg.colors[i][1]}" title="${i==null?'':cname(i)}"></i>`;
 const dots=a=>a.map(i=>dot(i)).join('');
-const setBig=(h,c)=>{$('#big').innerHTML=h;$('#big').style.color=c||'';};
+const setBig=(h,c)=>{const b=$('#big');b.innerHTML=h;b.style.color=c||'';if(cfg.fx){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}};
 const setSub=t=>{$('#sub').textContent=t;};
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 const MODE_HELP={classic:'Arrange the cans. The score is how many are in exactly the right position.',
@@ -1448,20 +1490,24 @@ function renderHist(){
     else r=`${h.e}/${L()}`;
     return `<li><span>#${hist.length-i} ${dots(h.order)}</span><span class="r">${r}</span></li>`;}).join('');
 }
-function renderCur(order){$('#cur').innerHTML=Array.from({length:L()},(_,i)=>order&&order[i]!=null?dot(order[i]):'<i class="dot e"></i>').join('');}
+function renderCur(order){
+  const sg=(order||[]).join(',')+'|'+L();if(sg===curSigR)return;curSigR=sg;
+  const el=$('#cur');el.innerHTML=Array.from({length:L()},(_,i)=>order&&order[i]!=null?dot(order[i]):'<i class="dot e"></i>').join('');
+  if(cfg.fx&&order){el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit');}
+}
 function renderStats(){
   const k=`${cfg.mode}-${L()}`,s=stats[k]||{played:0,wins:0,best:null};
   const b=s.best==null?'–':cfg.mode==='copy'?fmt(s.best):cfg.mode==='memory'?'level '+s.best:s.best+' attempts';
   const el=$('#gbest');if(el)el.textContent=`${s.played} played · ${s.wins} won · best ${b}`;
 }
-function renderAll(){renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();}
+function renderAll(){curSigR='';renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();}
 
 /* ---------- game ---------- */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startTimer(){t0=performance.now();clearInterval(tInt);tInt=setInterval(updTimer,250);updTimer();}
 function updTimer(){
   const s=(performance.now()-t0)/1000;
-  if(G().timer){const rem=G().timer*60-s;if(rem<=0){endGame(false,'time');return;}$('#timer').textContent=fmt(rem);$('#timer').style.color=rem<15?'var(--bad)':'';}
+  if(G().timer){const rem=G().timer*60-s;if(rem<=0){endGame(false,'time');return;}$('#timer').textContent=fmt(rem);$('#timer').classList.toggle('low',rem<10);if(rem<=5&&Math.ceil(rem)!==lastTick){lastTick=Math.ceil(rem);beep([[1200,.03]],true);}}
   else $('#timer').textContent=fmt(s);
 }
 function resetGame(){
@@ -1478,8 +1524,8 @@ function newGame(kind){
 function endGame(win,why){
   clearInterval(tInt);state=win?'won':'lost';reveal=true;
   record(win,win?hist.length:null);
-  if(win){setBig('🎉 '+(cfg.mode==='hotcold'?'':`${L()} / ${L()}`),'var(--ok)');setSub(`${ph('win')} (${hist.length})`);say(ph('win'));beep([[523,.12],[659,.12],[784,.12],[1047,.3]]);buzz([200,80,200,80,400]);}
-  else{const m=ph(why==='time'?'time':'tries');setBig(m,'var(--bad)');setSub('Secret revealed below. Retry or start a new game.');say(m);beep([[300,.25],[220,.4]]);buzz(400);}
+  if(win){setBig('🎉 '+(cfg.mode==='hotcold'?'':`${L()} / ${L()}`),'var(--ok)');setSub(`${ph('win')} (${hist.length})`);say(ph('win'));beep(WIN);burst();buzz([200,80,200,80,400]);}
+  else{const m=ph(why==='time'?'time':'tries');setBig(m,'var(--bad)');setSub('Secret revealed below. Retry or start a new game.');say(m);beep([[330,.18],[262,.18],[196,.35,150]]);shake();buzz(400);}
   renderAll();
 }
 function handle(order){
@@ -1495,13 +1541,13 @@ function handle(order){
   if(cfg.mode==='hotcold')tag=prevE==null?'first':e>prevE?'warmer':e<prevE?'colder':'same';
   prevE=e;hist.unshift({order:order.slice(),e,m,tag});renderHist();renderMeta();
   if(e===n){endGame(true);return;}
-  if(cfg.mode==='classic'){setBig(`${e} of ${n}`,e>=n-2?'var(--warn)':'');setSub(ph('match',e,n));say(ph('match',e,n));beep([[e*90+300,.15]]);}
+  if(cfg.mode==='classic'){setBig(`${e} of ${n}`,e>=n-2?'var(--warn)':'');setSub(ph('match',e,n));say(ph('match',e,n));beep([[300+e*60,.07],[420+e*80,.1]]);}
   else if(cfg.mode==='mastermind'){
     setBig(('<i class="peg g"></i>'.repeat(e)+'<i class="peg w"></i>'.repeat(m))||'0');setSub(ph('mm',e,m));say(ph('mm',e,m));beep([[440,.15]]);
   }else{
     const em={first:'•',warmer:'🔥',colder:'❄️',same:'＝'}[tag];
     setBig(`${em} ${ph(tag)}`,tag==='warmer'?'var(--warn)':tag==='colder'?'var(--acc)':'');setSub('');say(ph(tag));
-    beep(tag==='warmer'?[[600,.1],[800,.15]]:tag==='colder'?[[500,.1],[320,.15]]:[[440,.15]]);
+    beep(tag==='warmer'?[[400,.25,900]]:tag==='colder'?[[800,.25,300]]:[[440,.12]]);
   }
   buzz(60);
   if(G().limit&&hist.length>=G().limit)endGame(false,'tries');
@@ -1580,14 +1626,14 @@ function tick(t){
     const held=t-since;
     $('#prog').style.width=(sig===handled?100:Math.min(100,held/HOLD*100))+'%';
     $('#prog').style.background=sig===handled?'var(--mut)':'var(--ok)';
-    if(held>=HOLD&&sig!==handled){handled=sig;handle(order);}
+    if(held>=HOLD&&sig!==handled){handled=sig;suspense(()=>handle(order));}
   }else{
     curSig=null;$('#prog').style.width='0';if(!lostSince)lostSince=t;if(t-lostSince>800)handled=null;
   }
 }
 
 /* ---------- extra games ---------- */
-let band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
+let curSigR='',lastTick=0,lastB=0,fxOn=false,parts=[],band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
 function record(win,score){
   const k=`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
   s.played++;if(win)s.wins++;
@@ -1599,9 +1645,9 @@ function startCopy(){round=1;target=rnd();state='play';startTimer();showTarget(t
 function handleCopy(order){
   if(state!=='play')return;
   if(order.join()!==target.join()){setSub('Not yet – keep going');beep([[260,.1]]);return;}
-  beep([[660,.1],[880,.12]]);
+  beep([[988,.07],[1319,.25]]);
   if(round>=G().rounds){const s=(performance.now()-t0)/1000;clearInterval(tInt);state='won';record(true,Math.round(s));
-    setBig('🎉 '+fmt(s),'var(--ok)');setSub(ph('win'));say(ph('win'));buzz([200,80,200]);renderStats();return;}
+    setBig('🎉 '+fmt(s),'var(--ok)');setSub(ph('win'));say(ph('win'));beep(WIN);burst();buzz([200,80,200]);renderStats();return;}
   round++;let n2;do{n2=rnd();}while(n2.join()===order.join());target=n2;showTarget(true);renderMeta();
   setBig(`Round ${round} / ${G().rounds}`);setSub('Copy this pattern');
 }
@@ -1609,14 +1655,14 @@ function startMemory(){level=1;lives=3;memRound();}
 function memRound(){
   target=rnd();phase='show';state='play';clearTimeout(pT);renderMeta();
   const secs=Math.max(2,G().show-(level-1));showTarget(true);setBig(`Level ${level}`);setSub('Memorise!  '+'❤'.repeat(lives));
-  pT=setTimeout(()=>{phase='guess';showTarget(false);setBig('?');setSub('Rebuild it!  '+'❤'.repeat(lives));handled=lastOrder?lastOrder.join(''):null;},secs*1000);
+  pT=setTimeout(()=>{beep([[1200,.25,200]],true);phase='guess';showTarget(false);setBig('?');setSub('Rebuild it!  '+'❤'.repeat(lives));handled=lastOrder?lastOrder.join(''):null;},secs*1000);
 }
 function handleMemory(order){
   if(state!=='play'||phase!=='guess')return;
   let e=0;order.forEach((id,i)=>{if(id===target[i])e++;});phase='wait';showTarget(true);
-  if(e===L()){level++;setBig('✔','var(--ok)');setSub('Correct!');beep([[660,.1],[880,.15]]);buzz(80);pT=setTimeout(memRound,1500);return;}
+  if(e===L()){level++;setBig('✔','var(--ok)');setSub('Correct!');beep([[523,.08],[659,.08],[784,.18]]);buzz(80);pT=setTimeout(memRound,1500);return;}
   lives--;setBig(`${e} of ${L()}`,'var(--bad)');beep([[300,.2]]);buzz(200);
-  if(lives<=0){state='lost';record(false,level-1);setSub(`Game over – ${level-1} level(s) cleared`);say(ph('tries'));renderStats();return;}
+  if(lives<=0){state='lost';record(false,level-1);setSub(`Game over – ${level-1} level(s) cleared`);say(ph('tries'));shake();renderStats();return;}
   setSub('Wrong – '+'❤'.repeat(lives)+' left');pT=setTimeout(memRound,2500);
 }
 /* ---------- colour detection ---------- */
@@ -1674,6 +1720,23 @@ function applyBand(){
   cam.style.aspectRatio=(b.w*VW)+'/'+(b.h*VH);
   Object.assign(f.style,{width:100/b.w+'%',height:100/b.h+'%',left:-bx/b.w*100+'%',top:-b.y/b.h*100+'%'});
 }
+function suspense(fn){
+  if(cfg.fx&&state==='play'&&(cfg.mode==='classic'||cfg.mode==='mastermind'||cfg.mode==='hotcold')){
+    setBig('· · ·');setSub('');beep(Array.from({length:8},(_,i)=>[180+i*35,.055]),true);setTimeout(fn,520);
+  }else fn();
+}
+function burst(){
+  if(!cfg.fx)return;const c=$('#fx');c.width=innerWidth;c.height=innerHeight;const cols=['#18f0ff','#ff2bd6','#b6ff3b','#ffe600','#ff8a00'];
+  for(let i=0;i<90;i++)parts.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*14-2,s:5+Math.random()*7,c:cols[i%5],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1});
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxTick);}
+}
+function fxTick(){
+  const c=$('#fx'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.012;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
+  parts=parts.filter(p=>p.l>0);
+  if(parts.length)requestAnimationFrame(fxTick);else{fxOn=false;x.clearRect(0,0,c.width,c.height);}
+}
+function shake(){if(!cfg.fx)return;const c=$('#s-play .card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
 function exitPlay(){band=null;clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
 function fillG(){
   const mx=cfg.mode==='mastermind'?5:6;
@@ -1696,7 +1759,7 @@ function show(id){
 function go(id){history.pushState({s:id},'');show(id);}
 addEventListener('popstate',e=>show((e.state&&e.state.s)||'menu'));
 function applyView(){
-  $('#feed').classList.toggle('mir',cfg.mirror);
+  $('#feed').classList.toggle('mir',cfg.mirror);document.body.classList.toggle('noanim',!cfg.fx);
   const hid=cfg.view==='hidden'&&curS==='play';
   $('#camwrap').classList.toggle('ghost',hid);$('#grid').style.gridTemplateColumns=hid?'1fr':'';
   applyBand();
@@ -1733,6 +1796,8 @@ $('#btnNow').onclick=()=>{
   handled=lastOrder.join('');handle(lastOrder);
 };
 function endSplash(){if(splashDone)return;splashDone=true;const s=$('#splash');s.classList.add('out');setTimeout(()=>s.remove(),700);history.replaceState({s:'menu'},'');show('menu');}
+document.addEventListener('click',e=>{if(e.target.closest('button'))beep([[880,.025]],true);},true);
+applyView();
 $('#splash').onclick=endSplash;setTimeout(endSplash,2500);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
