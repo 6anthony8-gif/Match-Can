@@ -147,9 +147,10 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <div class="col"><button class="pri" id="bPlay">▶ Play</button><button id="bRules">📖 Rules</button><button id="bGset">🎚 Game settings</button><button data-back>← Main menu</button></div></section>
 <section id="s-rules" class="scr hidden"><div class="top"><button data-back>←</button><h2 id="rtitle"></h2></div><div class="card" id="rtext"></div></section>
 <section id="s-gset" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game settings</h2></div><div class="card"><div class="set">
- <label data-m="classic mastermind hotcold copy memory catch logic">Cans in the row <select id="gLen" data-g="len"></select></label>
- <label data-m="classic mastermind hotcold logic">Attempt limit <select data-g="limit"><option value="0">No limit</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select></label>
- <label data-m="classic mastermind hotcold logic">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+ <label data-m="classic mastermind hotcold copy memory catch">Cans in the row <select id="gLen" data-g="len"></select></label>
+ <label data-m="classic mastermind hotcold">Attempt limit <select data-g="limit"><option value="0">No limit</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select></label>
+ <label data-m="classic mastermind hotcold">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+ <label data-m="logic">Start at set (1 = easiest)<select data-g="set"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
  <label data-m="copy">Rounds <select data-g="rounds"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
  <label data-m="memory">Starting show time <select data-g="show"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option></select></label>
  </div></div></section>
@@ -158,6 +159,8 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <label>Camera<select data-k="cam"><option value="user">Front (selfie)</option><option value="environment">Back</option></select></label>
  <label>Detail <select data-k="res" data-n><option value="640">640</option><option value="960">960</option><option value="1280">1280</option></select></label>
  <label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
+ <label>Numbers over cans<select data-k="ovl"><option value="num">Numbers only</option><option value="full">Numbers + outlines</option><option value="off">Off</option></select></label>
+ <label>Can height ÷ tag size (stacking)<input type="text" inputmode="decimal" data-k="canh" data-n></label>
  <label class="c"><input type="checkbox" data-k="mirror"> Mirror the camera view</label>
  <label class="c"><input type="checkbox" data-k="flip"> Position 1 = right side of camera image</label>
  <label>Camera view while playing<select data-k="view"><option value="band">Band – follows the tags</option><option value="full">Full image</option><option value="hidden">Hidden – dots only</option></select></label>
@@ -166,7 +169,7 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
 <section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
  <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
-<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.4</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.5.1</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
 <section id="s-play" class="scr hidden">
  <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
  <div id="grid">
@@ -1434,20 +1437,20 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 const $=s=>document.querySelector(s);
 const K='matchcan.cfg3',K2='matchcan.stats2';
 const DEF=[['Red','#e53935'],['Orange','#fb8c00'],['Yellow','#fdd835'],['Green','#43a047'],['Blue','#1e88e5'],['Purple','#8e24aa']];
-let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sfx:'full',fx:true,hold:1500,res:960,view:'band',colors:DEF.map(c=>c.slice())};
+let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sfx:'full',fx:true,hold:1500,res:960,view:'band',ovl:'num',canh:2.63,colors:DEF.map(c=>c.slice())};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
 let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
 const saveStats=()=>{try{localStorage.setItem(K2,JSON.stringify(stats));}catch(e){}};
-const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8},catch:{len:4},logic:{len:4,limit:0,timer:0}};
+const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8},catch:{len:4},logic:{len:4,set:1}};
 for(const k in GD)cfg.g[k]=Object.assign({},GD[k],cfg.g[k]||{});
-const G=()=>cfg.g[cfg.mode],L=()=>G().len,P=()=>cfg.mode==='mastermind'?6:G().len;
+const G=()=>cfg.g[cfg.mode],L=()=>cfg.mode==='logic'&&lp?lp.n:G().len,P=()=>cfg.mode==='mastermind'?6:L();
 
 /* ---------- phrases / voice ---------- */
 const PH={
- en:{match:(e,n)=>`${e} of ${n} match`,mm:(e,m)=>`${e} in the right place, ${m} in the wrong place`,warmer:'Warmer',colder:'Colder',same:'Same as before',first:'First guess recorded',win:'You solved it!',tries:'Out of tries',time:"Time's up",saved:'Secret saved',show:'Show the secret order',ready:'Secret set. Start guessing.'},
- fr:{match:(e,n)=>`${e} sur ${n} correct${e>1?'s':''}`,mm:(e,m)=>`${e} bien placé${e>1?'s':''}, ${m} mal placé${m>1?'s':''}`,warmer:'Plus chaud',colder:'Plus froid',same:'Pareil',first:'Premier essai enregistré',win:'Bravo, résolu !',tries:"Plus d'essais",time:'Temps écoulé',saved:'Secret enregistré',show:"Montrez l'ordre secret",ready:'Secret prêt. Commencez à deviner.'},
- es:{match:(e,n)=>`${e} de ${n} correctas`,mm:(e,m)=>`${e} en su lugar, ${m} en lugar equivocado`,warmer:'Más caliente',colder:'Más frío',same:'Igual',first:'Primer intento registrado',win:'¡Lo resolviste!',tries:'Sin intentos',time:'Se acabó el tiempo',saved:'Secreto guardado',show:'Muestra el orden secreto',ready:'Secreto listo. Empieza a adivinar.'}
+ en:{match:(e,n)=>`${e} of ${n} match`,mm:(e,m)=>`${e} in the right place, ${m} in the wrong place`,warmer:'Warmer',colder:'Colder',same:'Same as before',first:'First guess recorded',win:'You win!',tries:'Out of tries',time:"Time's up",saved:'Secret saved',show:'Show the secret order',ready:'Secret set. Start guessing.'},
+ fr:{match:(e,n)=>`${e} sur ${n} correct${e>1?'s':''}`,mm:(e,m)=>`${e} bien placé${e>1?'s':''}, ${m} mal placé${m>1?'s':''}`,warmer:'Plus chaud',colder:'Plus froid',same:'Pareil',first:'Premier essai enregistré',win:'Vous avez gagné !',tries:"Plus d'essais",time:'Temps écoulé',saved:'Secret enregistré',show:"Montrez l'ordre secret",ready:'Secret prêt. Commencez à deviner.'},
+ es:{match:(e,n)=>`${e} de ${n} correctas`,mm:(e,m)=>`${e} en su lugar, ${m} en lugar equivocado`,warmer:'Más caliente',colder:'Más frío',same:'Igual',first:'Primer intento registrado',win:'¡Ganaste!',tries:'Sin intentos',time:'Se acabó el tiempo',saved:'Secreto guardado',show:'Muestra el orden secreto',ready:'Secreto listo. Empieza a adivinar.'}
 };
 const LC={en:'en-US',fr:'fr-FR',es:'es-ES'};
 const lang=()=>{if(cfg.lang!=='auto')return cfg.lang;const l=(navigator.language||'en').slice(0,2);return PH[l]?l:'en';};
@@ -1492,7 +1495,7 @@ const MODE_HELP={classic:'Arrange the cans. The score is how many are in exactly
 
 /* ---------- render ---------- */
 function renderMeta(){
-  $('#meta').textContent=state==='idle'||state==='secret'?'':cfg.mode==='copy'?`Round ${round} / ${G().rounds}`:cfg.mode==='memory'?`Level ${level}`:cfg.mode==='catch'?'':`Attempt ${hist.length}${G().limit?' / '+G().limit:''}`;
+  $('#meta').textContent=state==='idle'||state==='secret'?'':cfg.mode==='copy'?`Round ${round} / ${G().rounds}`:cfg.mode==='memory'?`Level ${level}`:cfg.mode==='catch'?'':cfg.mode==='logic'&&lp?`Set ${lp.set+1} · round ${lp.round+1}/3 · try ${hist.length}`:`Attempt ${hist.length}${G().limit?' / '+G().limit:''}`;
 }
 function renderSecret(){
   $('#secret').innerHTML=secret?(reveal?dots(secret):Array.from({length:secret.length},()=>'<i class="dot e"></i>').join('')):'not set';
@@ -1513,8 +1516,8 @@ function renderCur(order){
   if(cfg.fx&&order){el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit');}
 }
 function renderStats(){
-  const k=`${cfg.mode}-${L()}`,s=stats[k]||{played:0,wins:0,best:null};
-  const b=s.best==null?'–':cfg.mode==='copy'?fmt(s.best):cfg.mode==='memory'?'level '+s.best:cfg.mode==='catch'?s.best+' pts':s.best+' attempts';
+  const k=cfg.mode==='logic'?'logic':`${cfg.mode}-${L()}`,s=stats[k]||{played:0,wins:0,best:null};
+  const b=s.best==null?'–':cfg.mode==='copy'?fmt(s.best):cfg.mode==='memory'?'level '+s.best:cfg.mode==='catch'?s.best+' pts':cfg.mode==='logic'?'set '+s.best:s.best+' attempts';
   const el=$('#gbest');if(el)el.textContent=(cfg.mode==='catch'?`${s.played} played · best ${b}`:`${s.played} played · ${s.wins} won · best ${b}`);
 }
 function renderAll(){curSigR='';renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();}
@@ -1580,7 +1583,7 @@ async function startCam(){
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cfg.cam},width:{ideal:1920},height:{ideal:1080}},audio:false});
     video.srcObject=stream;await video.play();
     $('#hint').classList.add('hidden');$('#btnCam').textContent='Stop camera';wake();
-    if(!running){running=true;requestAnimationFrame(tick);}
+    if(!running){running=true;requestAnimationFrame(tick);requestAnimationFrame(ovLoop);}
   }catch(e){$('#hint').classList.remove('hidden');$('#hint').textContent='Camera error: '+(e.message||e.name)+'. Allow camera access.';}
 }
 function stopCam(){
@@ -1615,18 +1618,18 @@ function tick(t){
     (grp.get(m.id)||grp.set(m.id,[]).get(m.id)).push({c,s,cx:c.reduce((a,q)=>a+q.x,0)/4,cy:c.reduce((a,q)=>a+q.y,0)/4});
   }
   for(const [id,a] of grp){let sw=0,cx=0,cy=0,b=a[0];a.forEach(q=>{sw+=q.s;cx+=q.cx*q.s;cy+=q.cy*q.s;if(q.s>b.s)b=q;});found.set(id,{id,cx:cx/sw,cy:cy/sw,c:b.c,all:a.map(q=>q.c),hd:0});}
+  for(const [id,m] of found){
+    const s=Math.hypot(m.c[1].x-m.c[0].x,m.c[1].y-m.c[0].y),q=SM[id]=SM[id]||{x:m.cx,y:m.cy,s,t:0};
+    if(t-q.t>600){q.x=m.cx;q.y=m.cy;q.s=s;}
+    const k=Math.min(.85,Math.max(.12,Math.hypot(m.cx-q.x,m.cy-q.y)/(s*.5)));
+    q.x+=(m.cx-q.x)*k;q.y+=(m.cy-q.y)*k;q.s+=(s-q.s)*.15;q.t=t;m.cx=q.x;m.cy=q.y;m.ss=q.s;
+  }
   const list=[...found.values()].sort((a,b)=>cfg.flip?b.cx-a.cx:a.cx-b.cx);
   const full=list.length===n,order=full?list.map(m=>m.id):null;
-  lastOrder=order;
+  lastOrder=order;lastList=list;
   if(curS==='play'&&cfg.view!=='full'&&!detecting)trackBand(list,full,w,h,t);
 
-  octx.clearRect(0,0,w,h);octx.font=`bold ${Math.round(w/14)}px system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
-  list.forEach((m,i)=>{
-    octx.lineWidth=Math.max(3,w/180);octx.strokeStyle=cfg.colors[m.id][1];octx.beginPath();
-    m.all.forEach(cc=>{octx.beginPath();cc.forEach((p,j)=>j?octx.lineTo(p.x,p.y):octx.moveTo(p.x,p.y));octx.closePath();octx.stroke();});
-    if(full){octx.save();octx.translate(m.cx,m.cy);if(cfg.mirror)octx.scale(-1,1);
-      octx.lineWidth=Math.max(4,w/150);octx.strokeStyle='#000';octx.strokeText(i+1,0,0);octx.fillStyle='#fff';octx.fillText(i+1,0,0);octx.restore();}
-  });
+  updLabels(list,full);
 
   const missing=pool===n?[...Array(pool).keys()].filter(i=>!found.has(i)).map(cname):[];
   $('#status').textContent=full?`All ${n} cans visible`:list.length>n?`Too many cans in view (${list.length}) – set ${list.length-n} aside`:`Seeing ${list.length} of ${n}`+(missing.length?` · missing ${missing.join(', ')}`:'');
@@ -1640,7 +1643,7 @@ function tick(t){
   }
   const HOLD=cfg.hold;
   if(full){
-    lostSince=0;const sig=order.join('');
+    lostSince=0;const sig=cfg.mode==='logic'?logicSig(list,order):order.join('');
     if(sig!==curSig){curSig=sig;since=t;}
     const held=t-since;
     $('#prog').style.width=(sig===handled?100:Math.min(100,held/HOLD*100))+'%';
@@ -1652,11 +1655,11 @@ function tick(t){
 }
 
 /* ---------- extra games ---------- */
-let C=null,puz=null,curSigR='',lastTick=0,lastB=0,fxOn=false,parts=[],band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
+let SM={},LB={},DS={},lastList=[],lp=null,CFG_C={},C=null,puz=null,curSigR='',lastTick=0,lastB=0,fxOn=false,parts=[],band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
 function record(win,score){
-  const k=`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
+  const k=cfg.mode==='logic'?'logic':`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
   s.played++;if(win)s.wins++;
-  if(score!=null&&(s.best==null||((cfg.mode==='memory'||cfg.mode==='catch')?score>s.best:score<s.best)))s.best=score;saveStats();
+  if(score!=null&&(s.best==null||((cfg.mode==='memory'||cfg.mode==='catch'||cfg.mode==='logic')?score>s.best:score<s.best)))s.best=score;saveStats();
 }
 const rnd=()=>shuffle([...Array(P()).keys()]);
 function showTarget(vis){$('#target').innerHTML=target?(vis?dots(target):target.map(()=>'<i class="dot e"></i>').join('')):'';}
@@ -1726,7 +1729,7 @@ function trackBand(list,full,w,h,t){
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,s=0;
   list.forEach(m=>{m.all.forEach(cc=>cc.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);}));s+=Math.hypot(m.c[1].x-m.c[0].x,m.c[1].y-m.c[0].y);});
   s/=list.length;
-  const bh=Math.min(h,3.5*s),bw=Math.min(w,Math.max(x1-x0+3*s,2*bh)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const bh=Math.min(h,Math.max(3.5*s,(y1-y0)+2.5*s)),bw=Math.min(w,Math.max(x1-x0+3*s,2*bh)),cx=(x0+x1)/2,cy=(y0+y1)/2;
   const nb={x:Math.max(0,Math.min(w-bw,cx-bw/2))/w,y:Math.max(0,Math.min(h-bh,cy-bh/2))/h,w:bw/w,h:bh/h};
   if(!band)band=nb;else for(const k in nb)band[k]+=(nb[k]-band[k])*.2;
   applyBand();
@@ -1756,38 +1759,103 @@ function fxTick(){
   if(parts.length)requestAnimationFrame(fxTick);else{fxOn=false;x.clearRect(0,0,c.width,c.height);}
 }
 function shake(){if(!cfg.fx)return;const c=$('#s-play .card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
+const SETS=[{n:3,h:1,mix:'easy'},{n:4,h:1,mix:'easy'},{n:5,h:1,mix:'mid'},{n:6,h:1,mix:'hard'},{n:4,h:2,mix:'mid'},{n:5,h:2,mix:'mid'},{n:6,h:3,mix:'hard'}];
 function perms(a){if(a.length<2)return[a];return a.flatMap((x,i)=>perms(a.filter((_,j)=>j!==i)).map(p=>[x,...p]));}
-function holds(c,o){const i=o.indexOf(c.a),j=c.b==null?0:o.indexOf(c.b);
-  switch(c.t){case'pos':return i===c.k;case'notpos':return i!==c.k;case'left':return i<j;case'adj':return Math.abs(i-j)===1;case'notadj':return Math.abs(i-j)!==1;case'gap':return Math.abs(i-j)===2;}}
-function genPuzzle(n){
-  const ids=[...Array(n).keys()],sol=shuffle([...ids]),all=perms(ids),T=['pos','notpos','left','adj','notadj','gap'];
+function configs(n,h){
+  const key=n+'-'+h;if(CFG_C[key])return CFG_C[key];
+  const out=[],comps=[];
+  (function comp(rem,cur){if(!rem){comps.push(cur.slice());return;}for(let k=1;k<=Math.min(h,rem);k++){cur.push(k);comp(rem-k,cur);cur.pop();}})(n,[]);
+  for(const p of perms([...Array(n).keys()]))for(const cm of comps){
+    const col=[],lv=[],ht=[];let i=0;
+    cm.forEach((k,ci)=>{for(let j=0;j<k;j++){const id=p[i++];col[id]=ci;lv[id]=j;ht[id]=k;}});
+    out.push({col,lv,ht});
+  }
+  return CFG_C[key]=out;
+}
+function holds(c,f){
+  const a=c.a,b=c.b;
+  switch(c.t){
+    case'pos':return f.col[a]===c.k;case'notpos':return f.col[a]!==c.k;
+    case'left':return f.col[a]<f.col[b];case'adj':return Math.abs(f.col[a]-f.col[b])===1;
+    case'notadj':return Math.abs(f.col[a]-f.col[b])!==1;case'gap':return Math.abs(f.col[a]-f.col[b])===2;
+    case'under':return f.col[a]===f.col[b]&&f.lv[a]<f.lv[b];case'ontop':return f.col[a]===f.col[b]&&f.lv[a]===f.lv[b]+1;
+    case'same':return f.col[a]===f.col[b];case'floor':return f.lv[a]===0;
+    case'top':return f.ht[a]>1&&f.lv[a]===f.ht[a]-1;case'mid':return f.ht[a]===3&&f.lv[a]===1;case'alone':return f.ht[a]===1;
+  }
+}
+function genPuzzle(n,h,mix){
+  const all=configs(n,h),ids=[...Array(n).keys()],sol=all[Math.random()*all.length|0];
+  const T=h>1?['left','left','adj','notadj','gap','under','ontop','same','floor','top','alone'].concat(h===3?['mid']:[])
+    :({easy:['pos','pos','left','left','adj','notpos'],mid:['pos','notpos','left','adj','notadj','gap'],hard:['notpos','left','adj','notadj','gap','notadj','gap']})[mix];
   let cl=[],alive=all;
-  for(let g=0;g<500&&alive.length>1;g++){
+  for(let g=0;g<600&&alive.length>1;g++){
     const a=ids[Math.random()*n|0];let b;do{b=ids[Math.random()*n|0];}while(b===a);
     const c={t:T[Math.random()*T.length|0],a,b,k:Math.random()*n|0};
-    if(!holds(c,sol))continue;const na=alive.filter(p=>holds(c,p));if(na.length<alive.length){cl.push(c);alive=na;}
+    if(!holds(c,sol))continue;const na=alive.filter(f=>holds(c,f));if(na.length<alive.length){cl.push(c);alive=na;}
   }
-  while(alive.length>1){const a=ids[Math.random()*n|0],c={t:'pos',a,k:sol.indexOf(a)};alive=alive.filter(p=>holds(c,p));cl.push(c);}
-  for(let i=cl.length-1;i>=0;i--){const t=cl.filter((_,j)=>j!==i);if(all.filter(p=>t.every(c=>holds(c,p))).length===1)cl=t;}
+  for(const a of ids)for(const b of ids){
+    if(alive.length<2||a===b)continue;let c=null;
+    if(sol.col[a]===sol.col[b]){if(sol.lv[a]<sol.lv[b])c={t:'under',a,b};}else if(sol.col[a]<sol.col[b])c={t:'left',a,b};
+    if(c){const na=alive.filter(f=>holds(c,f));if(na.length<alive.length){cl.push(c);alive=na;}}
+  }
+  for(let i=cl.length-1;i>=0;i--){const t=cl.filter((_,j)=>j!==i);if(all.filter(f=>t.every(c=>holds(c,f))).length===1)cl=t;}
   return{sol,clues:cl};
+}
+function toConfig(list){
+  const n=list.length,h=lp?lp.h:1;if(!n)return{err:'No cans seen'};
+  const dir=cfg.flip?-1:1,a=list.map(m=>({id:m.id,x:dir*m.cx,y:m.cy,s:m.ss})).sort((p,q)=>p.x-q.x);
+  const s=a.reduce((u,m)=>u+m.s,0)/n,base=Math.max(...a.map(m=>m.y)),col=[],lv=[],ht=[];
+  const ch=cfg.canh>0?cfg.canh:2.63;a.forEach(m=>{m.lv=Math.round((base-m.y)/(ch*s));});
+  if(h===1){
+    if(a.some(m=>base-m.y>.5*ch*s))return{err:'Keep every can on the floor'};
+    a.forEach((m,i)=>{col[m.id]=i;lv[m.id]=0;ht[m.id]=1;});return{cf:{col,lv,ht},sig:a.map(m=>m.id).join('')};
+  }
+  const cols=[];
+  a.forEach(m=>{const c=cols[cols.length-1];if(c&&Math.abs(m.x-c.x)<1.1*s){c.m.push(m);c.x=c.m.reduce((u,q)=>u+q.x,0)/c.m.length;}else cols.push({x:m.x,m:[m]});});
+  for(let ci=0;ci<cols.length;ci++){
+    const m=cols[ci].m.sort((p,q)=>p.lv-q.lv);
+    if(m.length>h)return{err:`Stacks can be at most ${h} high`};
+    if(m.some((q,j)=>q.lv!==j))return{err:'Stack the cans directly on each other'};
+    m.forEach((q,j)=>{col[q.id]=ci;lv[q.id]=j;ht[q.id]=m.length;});
+  }
+  return{cf:{col,lv,ht},sig:cols.map(c=>c.m.map(q=>q.id).join('.')).join('|')};
 }
 
 GAMES.catch={i:'☄️',n:'Catch',d:'Catch falling balls with the matching can.'};
 GAMES.logic={i:'🧩',n:'Logic Puzzle',d:'Use the clues to find the order.'};
 RULES.catch='Coloured balls fall from the top. Slide the can of the same colour underneath each ball to catch it. Catching in a row builds a combo and the balls speed up. Miss three and the game is over.';
-RULES.logic='Read the clues and arrange the cans so every clue is true. Each time you hold still, the app shows which clues are right and which are wrong. Positions count from your left.';
+RULES.logic='Read the clues and arrange the cans so every clue is true. Each time you hold still, the app shows which clues are right and which are wrong. Positions count from your left. Puzzles come in sets of three rounds and get harder each set. Later sets let you stack cans up to two or three high.';
 const START={copy:()=>startCopy(),memory:()=>startMemory(),catch:()=>startCatch(),logic:()=>startLogic()};
 const nm=i=>`${dot(i)}<b>${cname(i)}</b>`;
-function clueHTML(c){const q=c.k+1;return{pos:`${nm(c.a)} is in position ${q}`,notpos:`${nm(c.a)} is not in position ${q}`,left:`${nm(c.a)} is somewhere left of ${nm(c.b)}`,adj:`${nm(c.a)} is next to ${nm(c.b)}`,notadj:`${nm(c.a)} is not next to ${nm(c.b)}`,gap:`Exactly one can sits between ${nm(c.a)} and ${nm(c.b)}`}[c.t];}
+function clueHTML(c){
+  const q=c.k+1,st=lp&&lp.h>1;
+  return{pos:`${nm(c.a)} is in position ${q}`,notpos:`${nm(c.a)} is not in position ${q}`,
+   left:`${nm(c.a)} is ${st?'in a column':'somewhere'} left of ${nm(c.b)}`,adj:`${nm(c.a)} is ${st?'in the column':''} next to ${nm(c.b)}`,
+   notadj:`${nm(c.a)} is not ${st?'in the column':''} next to ${nm(c.b)}`,gap:`Exactly one ${st?'column':'can'} sits between ${nm(c.a)} and ${nm(c.b)}`,
+   under:`${nm(c.a)} is somewhere under ${nm(c.b)}`,ontop:`${nm(c.a)} sits directly on top of ${nm(c.b)}`,same:`${nm(c.a)} and ${nm(c.b)} are in the same stack`,
+   floor:`${nm(c.a)} is on the floor`,top:`${nm(c.a)} is the top can of a stack`,alone:`${nm(c.a)} stands alone`,mid:`${nm(c.a)} is in the middle of a stack of three`}[c.t];
+}
 function showClues(ok){$('#target').innerHTML=puz.clues.map((c,i)=>`<div class="cl ${ok?(ok[i]?'y':'n'):''}">${ok?(ok[i]?'✔':'✘'):'•'} ${clueHTML(c)}</div>`).join('');}
-function startLogic(){puz=genPuzzle(L());state='play';startTimer();showClues(null);setBig('Solve it');setSub('Arrange the cans so every clue is true.');}
-function handleLogic(order){
+function logicSig(list,order){const r=toConfig(list);return r.err?'E'+r.err:r.sig;}
+function nextPuzzle(){
+  const S=SETS[lp.set];lp.n=S.n;lp.h=S.h;puz=genPuzzle(S.n,S.h,S.mix);hist=[];curSigR='';handled=lastOrder?lastOrder.join(''):null;
+  showClues(null);setBig(`Set ${lp.set+1} · ${lp.round+1}/3`);
+  setSub(S.h>1?`Stacking allowed: up to ${S.h} high. Stack cans directly on each other.`:`${S.n} cans. Positions count from your left.`);renderAll();
+}
+function startLogic(){
+  lp={set:Math.max(0,Math.min(SETS.length-1,(G().set||1)-1)),round:0,n:4,h:1};startTimer();nextPuzzle();
+}
+function handleLogic(){
   if(state!=='play'||!puz)return;
-  const ok=puz.clues.map(c=>holds(c,order)),n=ok.filter(Boolean).length,tot=ok.length;
-  hist.unshift({order:order.slice(),e:n,m:0,tag:''});renderMeta();showClues(ok);
-  if(n===tot){endGame(true);return;}
+  const r=toConfig(lastList);if(r.err){setSub(r.err);beep([[260,.1]]);return;}
+  const ok=puz.clues.map(c=>holds(c,r.cf)),n=ok.filter(Boolean).length,tot=ok.length;
+  hist.unshift({order:lastOrder?lastOrder.slice():[],e:n,m:0,tag:''});renderMeta();showClues(ok);
+  if(n===tot){puz=null;lp.round++;
+    if(lp.round>=3){lp.set++;lp.round=0;
+      if(lp.set>=SETS.length){clearInterval(tInt);state='won';reveal=true;record(true,SETS.length);setBig('🎉','var(--ok)');setSub(ph('win')+' All sets complete!');say(ph('win'));beep(WIN);burst();renderStats();renderMeta();return;}
+      setBig(`Set ${lp.set} complete!`,'var(--ok)');setSub('Next set is harder…');beep(WIN);burst();pT=setTimeout(nextPuzzle,3000);return;}
+    setBig('Solved!','var(--ok)');setSub('Next puzzle…');beep([[523,.08],[659,.08],[784,.18]]);pT=setTimeout(nextPuzzle,1800);return;}
   setBig(`${n} / ${tot}`,n===tot-1?'var(--warn)':'');setSub('clues satisfied');say(ph('match',n,tot));beep([[300+n*70,.07],[420+n*90,.1]]);buzz(60);
-  if(G().limit&&hist.length>=G().limit)endGame(false,'tries');
 }
 function resizePF(){const c=$('#pf'),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(100,c.clientWidth*d);c.height=Math.max(100,c.clientHeight*d);}
 function startCatch(){
@@ -1825,7 +1893,21 @@ function pfTick(t){
   x.shadowBlur=0;
   if(C.lives<=0){state='lost';record(true,C.score);setBig('Game over','var(--bad)');setSub(`Score ${C.score}`);say(ph('tries'));beep([[330,.18],[262,.18],[196,.35,150]]);shake();renderStats();}
 }
-function exitPlay(){C=null;puz=null;band=null;clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
+function updLabels(list,full){
+  LB={};list.forEach((m,i)=>{LB[m.id]={tx:m.cx,ty:m.cy-m.ss*1.6,pos:full?i+1:null,all:m.all,col:cfg.colors[m.id][1]};});
+  for(const k in DS)if(!LB[k])delete DS[k];
+}
+function ovLoop(){
+  if(!running)return;requestAnimationFrame(ovLoop);
+  const w=ov.width,h=ov.height;octx.clearRect(0,0,w,h);if(cfg.ovl==='off')return;
+  octx.font=`900 ${Math.round(w/16)}px Orbitron,system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
+  for(const id in LB){
+    const b=LB[id],d=DS[id]=DS[id]||{x:b.tx,y:b.ty};d.x+=(b.tx-d.x)*.3;d.y+=(b.ty-d.y)*.3;
+    if(cfg.ovl==='full'){octx.lineWidth=Math.max(2,w/320);octx.strokeStyle=b.col;b.all.forEach(cc=>{octx.beginPath();cc.forEach((q,j)=>j?octx.lineTo(q.x,q.y):octx.moveTo(q.x,q.y));octx.closePath();octx.stroke();});}
+    if(b.pos!=null){octx.save();octx.translate(d.x,d.y);if(cfg.mirror)octx.scale(-1,1);octx.lineWidth=Math.max(4,w/150);octx.strokeStyle='#000';octx.strokeText(b.pos,0,0);octx.fillStyle='#fff';octx.fillText(b.pos,0,0);octx.restore();}
+  }
+}
+function exitPlay(){if(cfg.mode==='logic'&&lp&&state==='play'&&(lp.set>0||lp.round>0))record(false,lp.set+1);lp=null;C=null;puz=null;band=null;clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
 function fillG(){
   const mx=cfg.mode==='mastermind'?5:6;
   $('#gLen').innerHTML=Array.from({length:mx-2},(_,i)=>`<option value="${i+3}">${i+3} cans${cfg.mode==='mastermind'?' (of 6)':''}</option>`).join('');
