@@ -148,8 +148,13 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
 <section id="s-rules" class="scr hidden"><div class="top"><button data-back>←</button><h2 id="rtitle"></h2></div><div class="card" id="rtext"></div></section>
 <section id="s-gset" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game settings</h2></div><div class="card"><div class="set">
  <label data-m="classic mastermind hotcold copy memory catch">Cans in the row <select id="gLen" data-g="len"></select></label>
- <label data-m="classic mastermind hotcold">Attempt limit <select data-g="limit"><option value="0">No limit</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select></label>
- <label data-m="classic mastermind hotcold">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+ <label data-m="classic mastermind hotcold">Attempt limit <select data-g="limit"><option value="0">Unlimited</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select></label>
+ <label data-m="classic mastermind hotcold catch">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+ <label data-m="catch memory">Tries (lives)<select data-g="lives"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="0">Unlimited</option></select></label>
+ <label data-m="catch">Ball speed at start<select data-g="speed"><option value="0.22">Slow</option><option value="0.3">Normal</option><option value="0.4">Fast</option></select></label>
+ <label data-m="catch">Speed-up per catch<select data-g="ramp"><option value="0">None</option><option value="0.005">Gentle</option><option value="0.01">Normal</option><option value="0.02">Fast</option></select></label>
+ <label data-m="catch">Catch width<select data-g="width"><option value="0.14">Wide</option><option value="0.1">Normal</option><option value="0.07">Narrow</option></select></label>
+ <label data-m="catch">Ball frequency<select data-g="gap"><option value="2200">Relaxed</option><option value="1700">Normal</option><option value="1200">Busy</option></select></label>
  <label data-m="logic">Start at set (1 = easiest)<select data-g="set"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
  <label data-m="copy">Rounds <select data-g="rounds"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
  <label data-m="memory">Starting show time <select data-g="show"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option></select></label>
@@ -169,7 +174,7 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
 <section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
  <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
-<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.5.1</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.6</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
 <section id="s-play" class="scr hidden">
  <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
  <div id="grid">
@@ -1442,7 +1447,7 @@ try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
 let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
 const saveStats=()=>{try{localStorage.setItem(K2,JSON.stringify(stats));}catch(e){}};
-const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8},catch:{len:4},logic:{len:4,set:1}};
+const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8,lives:3},catch:{len:4,lives:3,speed:.3,ramp:.01,width:.1,gap:1700},logic:{len:4,set:1}};
 for(const k in GD)cfg.g[k]=Object.assign({},GD[k],cfg.g[k]||{});
 const G=()=>cfg.g[cfg.mode],L=()=>cfg.mode==='logic'&&lp?lp.n:G().len,P=()=>cfg.mode==='mastermind'?6:L();
 
@@ -1527,7 +1532,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function startTimer(){t0=performance.now();clearInterval(tInt);tInt=setInterval(updTimer,250);updTimer();}
 function updTimer(){
   const s=(performance.now()-t0)/1000;
-  if(G().timer){const rem=G().timer*60-s;if(rem<=0){endGame(false,'time');return;}$('#timer').textContent=fmt(rem);$('#timer').classList.toggle('low',rem<10);if(rem<=5&&Math.ceil(rem)!==lastTick){lastTick=Math.ceil(rem);beep([[1200,.03]],true);}}
+  if(G().timer){const rem=G().timer*60-s;if(rem<=0){(cfg.mode==='catch'?endCatch('time'):endGame(false,'time'));return;}$('#timer').textContent=fmt(rem);$('#timer').classList.toggle('low',rem<10);if(rem<=5&&Math.ceil(rem)!==lastTick){lastTick=Math.ceil(rem);beep([[1200,.03]],true);}}
   else $('#timer').textContent=fmt(s);
 }
 function resetGame(){
@@ -1597,15 +1602,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)w
 function tick(t){
   if(!running)return;
   requestAnimationFrame(tick);
-  if(t-lastT<90||video.readyState<2||!video.videoWidth)return;
+  if(t-lastT<(cfg.mode==='catch'&&state==='play'?0:90)||video.readyState<2||!video.videoWidth)return;
   lastT=t;
-  const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,cfg.res/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
+  const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,RES()/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
   VW=vw;VH=vh;if(ov.width!==w||ov.height!==h){ov.width=w;ov.height=h;applyBand();}
   let ox=0,oy=0,fx=1,cw=w,ch=h;
   const useBand=band&&cfg.view!=='full'&&!detecting&&(++scanN%10!==0);
   if(useBand){
     const sx0=band.x*vw,sy0=band.y*vh,sw=band.w*vw,sh=band.h*vh;
-    cw=Math.round(Math.min(sw,cfg.res));ch=Math.max(8,Math.round(cw*sh/sw));fx=(sw/cw)*(w/vw);ox=sx0*w/vw;oy=sy0*h/vh;
+    cw=Math.round(Math.min(sw,RES()));ch=Math.max(8,Math.round(cw*sh/sw));fx=(sw/cw)*(w/vw);ox=sx0*w/vw;oy=sy0*h/vh;
     if(work.width!==cw||work.height!==ch){work.width=cw;work.height=ch;}
     wctx.drawImage(video,sx0,sy0,sw,sh,0,0,cw,ch);
   }else{if(work.width!==w||work.height!==h){work.width=w;work.height=h;}wctx.drawImage(video,0,0,w,h);}
@@ -1655,7 +1660,7 @@ function tick(t){
 }
 
 /* ---------- extra games ---------- */
-let SM={},LB={},DS={},lastList=[],lp=null,CFG_C={},C=null,puz=null,curSigR='',lastTick=0,lastB=0,fxOn=false,parts=[],band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
+let pfRaf=0,SM={},LB={},DS={},lastList=[],lp=null,CFG_C={},C=null,puz=null,curSigR='',lastTick=0,lastB=0,fxOn=false,parts=[],band=null,VW=0,VH=0,seenT=0,scanN=0,img=null,detecting=false,detN=0,detAcc={},target=null,round=0,lives=3,level=0,phase='',pT=null,curS='splash',splashDone=false;
 function record(win,score){
   const k=cfg.mode==='logic'?'logic':`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
   s.played++;if(win)s.wins++;
@@ -1673,11 +1678,12 @@ function handleCopy(order){
   round++;let n2;do{n2=rnd();}while(n2.join()===order.join());target=n2;showTarget(true);renderMeta();
   setBig(`Round ${round} / ${G().rounds}`);setSub('Copy this pattern');
 }
-function startMemory(){level=1;lives=3;memRound();}
+const hearts=n=>n===Infinity?'∞':'❤'.repeat(Math.max(0,n));
+function startMemory(){level=1;lives=G().lives||Infinity;memRound();}
 function memRound(){
   target=rnd();phase='show';state='play';clearTimeout(pT);renderMeta();
-  const secs=Math.max(2,G().show-(level-1));showTarget(true);setBig(`Level ${level}`);setSub('Memorise!  '+'❤'.repeat(lives));
-  pT=setTimeout(()=>{beep([[1200,.25,200]],true);phase='guess';showTarget(false);setBig('?');setSub('Rebuild it!  '+'❤'.repeat(lives));handled=lastOrder?lastOrder.join(''):null;},secs*1000);
+  const secs=Math.max(2,G().show-(level-1));showTarget(true);setBig(`Level ${level}`);setSub('Memorise!  '+hearts(lives));
+  pT=setTimeout(()=>{beep([[1200,.25,200]],true);phase='guess';showTarget(false);setBig('?');setSub('Rebuild it!  '+hearts(lives));handled=lastOrder?lastOrder.join(''):null;},secs*1000);
 }
 function handleMemory(order){
   if(state!=='play'||phase!=='guess')return;
@@ -1685,7 +1691,7 @@ function handleMemory(order){
   if(e===L()){level++;setBig('✔','var(--ok)');setSub('Correct!');beep([[523,.08],[659,.08],[784,.18]]);buzz(80);pT=setTimeout(memRound,1500);return;}
   lives--;setBig(`${e} of ${L()}`,'var(--bad)');beep([[300,.2]]);buzz(200);
   if(lives<=0){state='lost';record(false,level-1);setSub(`Game over – ${level-1} level(s) cleared`);say(ph('tries'));shake();renderStats();return;}
-  setSub('Wrong – '+'❤'.repeat(lives)+' left');pT=setTimeout(memRound,2500);
+  setSub('Wrong – '+hearts(lives)+' left');pT=setTimeout(memRound,2500);
 }
 /* ---------- colour detection ---------- */
 const CN={fr:{Red:'Rouge',Orange:'Orange',Yellow:'Jaune',Green:'Vert',Blue:'Bleu',Purple:'Violet',Pink:'Rose',Teal:'Turquoise',Brown:'Brun',White:'Blanc',Black:'Noir',Grey:'Gris'},es:{Red:'Rojo',Orange:'Naranja',Yellow:'Amarillo',Green:'Verde',Blue:'Azul',Purple:'Morado',Pink:'Rosa',Teal:'Turquesa',Brown:'Marrón',White:'Blanco',Black:'Negro',Grey:'Gris'}};
@@ -1843,7 +1849,7 @@ function nextPuzzle(){
   setSub(S.h>1?`Stacking allowed: up to ${S.h} high. Stack cans directly on each other.`:`${S.n} cans. Positions count from your left.`);renderAll();
 }
 function startLogic(){
-  lp={set:Math.max(0,Math.min(SETS.length-1,(G().set||1)-1)),round:0,n:4,h:1};startTimer();nextPuzzle();
+  lp={set:Math.max(0,Math.min(SETS.length-1,(G().set||1)-1)),round:0,n:4,h:1};state='play';startTimer();nextPuzzle();
 }
 function handleLogic(){
   if(state!=='play'||!puz)return;
@@ -1858,40 +1864,46 @@ function handleLogic(){
   setBig(`${n} / ${tot}`,n===tot-1?'var(--warn)':'');setSub('clues satisfied');say(ph('match',n,tot));beep([[300+n*70,.07],[420+n*90,.1]]);buzz(60);
 }
 function resizePF(){const c=$('#pf'),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(100,c.clientWidth*d);c.height=Math.max(100,c.clientHeight*d);}
+const RES=()=>cfg.mode==='catch'&&state==='play'?Math.min(cfg.res,720):cfg.res;
 function startCatch(){
-  resizePF();C={balls:[],lives:3,score:0,combo:0,speed:.3,nextAt:performance.now()+2500,last:0,pad:{}};
-  state='play';setBig('0');setSub('❤❤❤  place your cans!');requestAnimationFrame(pfTick);
+  resizePF();const g=G();C={balls:[],lives:g.lives||Infinity,score:0,combo:0,speed:g.speed,nextAt:performance.now()+2500,last:0,pad:{}};
+  state='play';startTimer();setBig('0');setSub(hearts(C.lives)+'  place your cans!');cancelAnimationFrame(pfRaf);pfRaf=requestAnimationFrame(pfTick);
+}
+function endCatch(why){
+  clearInterval(tInt);state='lost';record(true,C.score);setBig(why==='time'?ph('time'):'Game over','var(--bad)');setSub(`Score ${C.score}`);
+  say(why==='time'?ph('time'):ph('tries'));beep([[330,.18],[262,.18],[196,.35,150]]);shake();renderStats();
 }
 function catchSet(found,w){
   const now=performance.now();
   for(let i=0;i<P();i++){const m=found.get(i),p=C.pad[i]=C.pad[i]||{x:.5,tx:.5,vis:false,seen:0};
-    if(m){let x=m.cx/w;if(cfg.mirror)x=1-x;if(!p.vis)p.x=x;p.tx=x;p.vis=true;p.seen=now;}else if(now-p.seen>400)p.vis=false;}
+    if(m){let x=m.cx/w;if(cfg.mirror)x=1-x;if(!p.vis)p.x=x;p.tx=x;p.vis=true;p.seen=now;}else if(now-p.seen>700)p.vis=false;}
 }
 function pfTick(t){
   if(cfg.mode!=='catch'||state!=='play'||!C)return;
-  requestAnimationFrame(pfTick);
-  const dt=Math.min(.05,(t-(C.last||t))/1000);C.last=t;
+  pfRaf=requestAnimationFrame(pfTick);
+  const g=G(),hw=g.width,dt=Math.min(.05,(t-(C.last||t))/1000);C.last=t;
   const c=$('#pf'),x=c.getContext('2d'),W=c.width,H=c.height;
-  if(t>=C.nextAt){C.balls.push({id:Math.random()*P()|0,x:.1+Math.random()*.8,y:-.05});C.nextAt=t+Math.max(650,1700-C.score*6);}
+  if(t>=C.nextAt){C.balls.push({id:Math.random()*P()|0,x:.1+Math.random()*.8,y:-.05});C.nextAt=t+Math.max(g.gap*.4,g.gap-C.score*6);}
   C.balls.forEach(b=>b.y+=C.speed*dt);
-  for(let i=0;i<P();i++){const p=C.pad[i];if(p)p.x+=(p.tx-p.x)*.35;}
+  for(let i=0;i<P();i++){const p=C.pad[i];if(p)p.x+=(p.tx-p.x)*.4;}
   for(const b of C.balls){
-    if(b.y>=.88&&!b.done){b.done=true;const p=C.pad[b.id];
-      if(p&&p.vis&&Math.abs(p.x-b.x)<.1){C.combo++;C.score+=10*C.combo;C.speed=Math.min(.9,C.speed+.01);b.hit=true;const k=Math.min(C.combo,10);beep([[500+k*60,.06],[800+k*70,.1]]);}
-      else{C.lives--;C.combo=0;beep([[300,.15,150]]);shake();buzz(120);}
-      setBig(String(C.score));setSub('❤'.repeat(Math.max(0,C.lives))+(C.combo>1?`   ×${C.combo}`:''));
-    }
+    if(b.done||b.y<.82)continue;
+    const p=C.pad[b.id];
+    if(p&&p.vis&&Math.abs(p.x-b.x)<hw*1.15){b.done=b.hit=true;C.combo++;C.score+=10*C.combo;C.speed=Math.min(.9,C.speed+g.ramp);const k=Math.min(C.combo,10);beep([[500+k*60,.06],[800+k*70,.1]]);}
+    else if(b.y>=.95){b.done=true;C.lives--;C.combo=0;beep([[300,.15,150]]);shake();buzz(120);}
+    else continue;
+    setBig(String(C.score));setSub(hearts(C.lives)+(C.combo>1?`   ×${C.combo}`:''));
   }
   C.balls=C.balls.filter(b=>!b.hit&&b.y<1.05);
   x.clearRect(0,0,W,H);x.strokeStyle='#ff2bd633';x.lineWidth=1;
   for(let i=1;i<6;i++){x.beginPath();x.moveTo(W*i/6,0);x.lineTo(W*i/6,H);x.stroke();}
   x.strokeStyle='#18f0ff';x.lineWidth=2;x.beginPath();x.moveTo(0,H*.94);x.lineTo(W,H*.94);x.stroke();
-  for(let i=0;i<P();i++){const p=C.pad[i];if(!p)continue;x.globalAlpha=p.vis?1:.25;x.fillStyle=cfg.colors[i][1];x.shadowColor=cfg.colors[i][1];x.shadowBlur=14;
-    x.fillRect((p.x-.1)*W,H*.9,.2*W,H*.04);}
+  for(let i=0;i<P();i++){const p=C.pad[i];if(!p)continue;const col=cfg.colors[i][1];
+    x.globalAlpha=p.vis?.3:.1;x.fillStyle=col;x.fillRect((p.x-hw*1.3)*W,H*.885,hw*2.6*W,H*.07);
+    x.globalAlpha=p.vis?1:.25;x.fillRect((p.x-hw)*W,H*.9,hw*2*W,H*.04);}
   x.globalAlpha=1;
-  for(const b of C.balls){const col=cfg.colors[b.id][1];x.fillStyle=col;x.shadowColor=col;x.shadowBlur=16;x.beginPath();x.arc(b.x*W,b.y*H,W*.04,0,7);x.fill();}
-  x.shadowBlur=0;
-  if(C.lives<=0){state='lost';record(true,C.score);setBig('Game over','var(--bad)');setSub(`Score ${C.score}`);say(ph('tries'));beep([[330,.18],[262,.18],[196,.35,150]]);shake();renderStats();}
+  for(const b of C.balls){const col=cfg.colors[b.id][1];x.fillStyle=col;x.globalAlpha=.3;x.beginPath();x.arc(b.x*W,b.y*H,W*.06,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(b.x*W,b.y*H,W*.04,0,7);x.fill();}
+  if(C.lives<=0)endCatch('lives');
 }
 function updLabels(list,full){
   LB={};list.forEach((m,i)=>{LB[m.id]={tx:m.cx,ty:m.cy-m.ss*1.6,pos:full?i+1:null,all:m.all,col:cfg.colors[m.id][1]};});
@@ -1899,7 +1911,7 @@ function updLabels(list,full){
 }
 function ovLoop(){
   if(!running)return;requestAnimationFrame(ovLoop);
-  const w=ov.width,h=ov.height;octx.clearRect(0,0,w,h);if(cfg.ovl==='off')return;
+  const w=ov.width,h=ov.height;octx.clearRect(0,0,w,h);if(cfg.ovl==='off'||(cfg.mode==='catch'&&state==='play'))return;
   octx.font=`900 ${Math.round(w/16)}px Orbitron,system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
   for(const id in LB){
     const b=LB[id],d=DS[id]=DS[id]||{x:b.tx,y:b.ty};d.x+=(b.tx-d.x)*.3;d.y+=(b.ty-d.y)*.3;
