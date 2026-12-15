@@ -128,8 +128,8 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
 #timer{font-size:22px}
 .gb b{font-size:16px}
 #pf{display:none;width:100%;aspect-ratio:4/5;border-radius:12px;background:#0b0722;border:1px solid #18f0ff66;box-shadow:0 0 14px #18f0ff44}
-#s-play[data-mode=catch] #pf{display:block}
-#s-play[data-mode=catch] #cur,#s-play[data-mode=catch] .so,#s-play[data-mode=logic] .so,#s-play[data-mode=towers] .so{display:none}
+#s-play[data-mode=drop] #pf{display:block}
+#s-play[data-mode=drop] #cur,#s-play[data-mode=drop] .so,#s-play[data-mode=logic] .so,#s-play[data-mode=towers] .so{display:none}
 .cl{text-align:left;font-size:15px;padding:5px 6px;border-bottom:1px solid #ff2bd633;font-family:system-ui,sans-serif}
 .cl.y{color:var(--ok)}.cl.n{color:var(--bad)}.cl .dot{width:.9em;height:.9em;margin:0 3px}
 .gb:nth-child(6){--c:#18f0ff}.gb:nth-child(7){--c:#ff2bd6}
@@ -190,14 +190,11 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <div class="col"><button class="pri" id="bPlay">▶ Play</button><button id="bRules">📖 Rules</button><button id="bGset">🎚 Game settings</button><button data-back>← Main menu</button></div></section>
 <section id="s-rules" class="scr hidden"><div class="top"><button data-back>←</button><h2 id="rtitle"></h2></div><div class="card" id="rtext"></div></section>
 <section id="s-gset" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game settings</h2></div><div class="card"><div class="set">
- <label data-m="classic mastermind hotcold copy memory catch">Cans in the row <select id="gLen" data-g="len"></select></label>
+ <label data-m="classic mastermind hotcold copy memory drop">Cans in the row <select id="gLen" data-g="len"></select></label>
  <label data-m="classic mastermind hotcold">Attempt limit <select data-g="limit"><option value="0">Unlimited</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option></select></label>
- <label data-m="classic mastermind hotcold catch">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
- <label data-m="catch memory">Tries (lives)<select data-g="lives"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="0">Unlimited</option></select></label>
- <label data-m="catch">Ball speed at start<select data-g="speed"><option value="0.22">Slow</option><option value="0.3">Normal</option><option value="0.4">Fast</option></select></label>
- <label data-m="catch">Speed-up per catch<select data-g="ramp"><option value="0">None</option><option value="0.005">Gentle</option><option value="0.01">Normal</option><option value="0.02">Fast</option></select></label>
- <label data-m="catch">Catch width<select data-g="width"><option value="0.14">Wide</option><option value="0.1">Normal</option><option value="0.07">Narrow</option></select></label>
- <label data-m="catch">Ball frequency<select data-g="gap"><option value="2200">Relaxed</option><option value="1700">Normal</option><option value="1200">Busy</option></select></label>
+ <label data-m="classic mastermind hotcold drop">Countdown timer <select data-g="timer"><option value="0">Off (count up)</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+ <label data-m="drop memory">Tries (lives)<select data-g="lives"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="0">Unlimited</option></select></label>
+ <label data-m="drop">Balls to start with<select data-g="balls"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label><label data-m="drop">Fall speed at start<select data-g="speed"><option value="0.04">Slow</option><option value="0.06">Normal</option><option value="0.09">Fast</option></select></label><label data-m="drop">Speed-up per round<select data-g="ramp"><option value="0">None</option><option value="0.003">Gentle</option><option value="0.006">Normal</option><option value="0.012">Fast</option></select></label>
  <label data-m="logic towers">Start at set (1 = easiest)<select id="gSet" data-g="set"></select></label>
  <label data-m="copy">Rounds <select data-g="rounds"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
  <label data-m="memory">Starting show time <select data-g="show"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option></select></label>
@@ -217,7 +214,7 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
 <section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
  <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
-<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.7</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.8</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
 <section id="s-play" class="scr hidden">
  <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
  <div id="grid">
@@ -1494,7 +1491,7 @@ let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 if(stats.logic&&stats.logic.best>4)stats.logic.best=4;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}};
 const saveStats=()=>{try{localStorage.setItem(K2,JSON.stringify(stats));}catch(e){}};
-const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8,lives:3},catch:{len:4,lives:3,speed:.3,ramp:.01,width:.1,gap:1700},logic:{len:4,set:1},towers:{len:4,set:1}};
+const GD={classic:{len:6,limit:10,timer:0},mastermind:{len:4,limit:10,timer:0},hotcold:{len:6,limit:10,timer:0},copy:{len:4,rounds:5},memory:{len:4,show:8,lives:3},drop:{len:6,lives:3,balls:3,speed:.06,ramp:.004,timer:0},logic:{len:4,set:1},towers:{len:4,set:1}};
 for(const k in GD)cfg.g[k]=Object.assign({},GD[k],cfg.g[k]||{});
 const isLG=m=>m==='logic'||m==='towers';
 const G=()=>cfg.g[cfg.mode],L=()=>isLG(cfg.mode)&&lp?lp.n:G().len,P=()=>cfg.mode==='mastermind'?6:L();
@@ -1548,7 +1545,7 @@ const MODE_HELP={classic:'Arrange the cans. The score is how many are in exactly
 
 /* ---------- render ---------- */
 function renderMeta(){
-  $('#meta').textContent=state==='idle'||state==='secret'?'':cfg.mode==='copy'?`Round ${round} / ${G().rounds}`:cfg.mode==='memory'?`Level ${level}`:cfg.mode==='catch'?'':isLG(cfg.mode)&&lp?`Set ${lp.set+1} · round ${lp.round+1}/3 · try ${hist.length}`:`Attempt ${hist.length}${G().limit?' / '+G().limit:''}`;
+  $('#meta').textContent=state==='idle'||state==='secret'?'':cfg.mode==='copy'?`Round ${round} / ${G().rounds}`:cfg.mode==='memory'?`Level ${level}`:cfg.mode==='drop'?(C?`Round ${C.group} · ${C.balls.length} balls`:''):isLG(cfg.mode)&&lp?`Set ${lp.set+1} · round ${lp.round+1}/3 · try ${hist.length}`:`Attempt ${hist.length}${G().limit?' / '+G().limit:''}`;
 }
 function renderSecret(){
   $('#secret').innerHTML=secret?(reveal?dots(secret):Array.from({length:secret.length},()=>'<i class="dot e"></i>').join('')):'not set';
@@ -1576,8 +1573,8 @@ function renderCur(order){
 }
 function renderStats(){
   const k=isLG(cfg.mode)?cfg.mode:`${cfg.mode}-${L()}`,s=stats[k]||{played:0,wins:0,best:null};
-  const b=s.best==null?'–':cfg.mode==='copy'?fmt(s.best):cfg.mode==='memory'?'level '+s.best:cfg.mode==='catch'?s.best+' pts':isLG(cfg.mode)?'set '+s.best:s.best+' attempts';
-  const el=$('#gbest');if(el)el.textContent=(cfg.mode==='catch'?`${s.played} played · best ${b}`:`${s.played} played · ${s.wins} won · best ${b}`);
+  const b=s.best==null?'–':cfg.mode==='copy'?fmt(s.best):cfg.mode==='memory'?'level '+s.best:cfg.mode==='drop'?s.best+' pts':isLG(cfg.mode)?'set '+s.best:s.best+' attempts';
+  const el=$('#gbest');if(el)el.textContent=(cfg.mode==='drop'?`${s.played} played · best ${b}`:`${s.played} played · ${s.wins} won · best ${b}`);
 }
 function renderAll(){curSigR='';renderMeta();renderSecret();renderHist();renderCur(lastOrder);renderStats();}
 
@@ -1586,7 +1583,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function startTimer(){t0=performance.now();clearInterval(tInt);tInt=setInterval(updTimer,250);updTimer();}
 function updTimer(){
   const s=(performance.now()-t0)/1000;
-  if(G().timer){const rem=G().timer*60-s;if(rem<=0){(cfg.mode==='catch'?endCatch('time'):endGame(false,'time'));return;}$('#timer').textContent=fmt(rem);$('#timer').classList.toggle('low',rem<10);if(rem<=5&&Math.ceil(rem)!==lastTick){lastTick=Math.ceil(rem);beep([[1200,.03]],true);}}
+  if(G().timer){const rem=G().timer*60-s;if(rem<=0){(cfg.mode==='drop'?endDrop('time'):endGame(false,'time'));return;}$('#timer').textContent=fmt(rem);$('#timer').classList.toggle('low',rem<10);if(rem<=5&&Math.ceil(rem)!==lastTick){lastTick=Math.ceil(rem);beep([[1200,.03]],true);}}
   else $('#timer').textContent=fmt(s);
 }
 function resetGame(){
@@ -1608,7 +1605,7 @@ function endGame(win,why){
   renderAll();
 }
 function handle(order){
-  if(cfg.mode==='catch')return;if(isLG(cfg.mode))return handleLogic(order);if(cfg.mode==='copy')return handleCopy(order);if(cfg.mode==='memory')return handleMemory(order);
+  if(cfg.mode==='drop')return handleDrop(order);if(isLG(cfg.mode))return handleLogic(order);if(cfg.mode==='copy')return handleCopy(order);if(cfg.mode==='memory')return handleMemory(order);
   if(state==='secret'){
     secret=order.slice();state='play';reveal=false;hist=[];prevE=null;startTimer();
     setBig('Locked 🔒');setSub(ph('saved'));say(ph('saved'));beep([[600,.12]]);buzz(100);renderAll();return;
@@ -1656,7 +1653,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)w
 function tick(t){
   if(!running)return;
   requestAnimationFrame(tick);
-  if(t-lastT<(cfg.mode==='catch'&&state==='play'?0:90)||video.readyState<2||!video.videoWidth)return;
+  if(t-lastT<90||video.readyState<2||!video.videoWidth)return;
   lastT=t;
   const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,RES()/vw),w=Math.round(vw*sc),h=Math.round(vh*sc);
   VW=vw;VH=vh;if(ov.width!==w||ov.height!==h){ov.width=w;ov.height=h;applyBand();}
@@ -1694,7 +1691,6 @@ function tick(t){
   $('#status').textContent=full?`All ${n} cans visible`:list.length>n?`Too many cans in view (${list.length}) – set ${list.length-n} aside`:`Seeing ${list.length} of ${n}`+(missing.length?` · missing ${missing.join(', ')}`:'');
   renderCur(order);
 
-  if(cfg.mode==='catch'&&state==='play'&&!detecting){catchSet(found,w);return;}
   if(detecting){
     if(full){list.forEach(m=>{const s=sample(img,m);if(s)(detAcc[m.id]=detAcc[m.id]||[]).push(s);});if(++detN>=8)finishDetect();}
     else{detN=0;detAcc={};}
@@ -1718,7 +1714,7 @@ let pfRaf=0,SM={},LB={},DS={},lastList=[],lp=null,CFG_C={},C=null,puz=null,curSi
 function record(win,score){
   const k=isLG(cfg.mode)?cfg.mode:`${cfg.mode}-${L()}`,s=stats[k]=stats[k]||{played:0,wins:0,best:null};
   s.played++;if(win)s.wins++;
-  if(score!=null&&(s.best==null||((cfg.mode==='memory'||cfg.mode==='catch'||isLG(cfg.mode))?score>s.best:score<s.best)))s.best=score;saveStats();
+  if(score!=null&&(s.best==null||((cfg.mode==='memory'||cfg.mode==='drop'||isLG(cfg.mode))?score>s.best:score<s.best)))s.best=score;saveStats();
 }
 const rnd=()=>shuffle([...Array(P()).keys()]);
 function showTarget(vis){$('#target').innerHTML=target?(vis?dots(target):target.map(()=>'<i class="dot e"></i>').join('')):'';}
@@ -1884,13 +1880,13 @@ function toConfig(list){
   return{cf:{col,lv,ht},sig:cols.map(c=>c.m.map(q=>q.id).join('.')).join('|')};
 }
 
-GAMES.catch={i:'☄️',n:'Catch',d:'Catch falling balls with the matching can.'};
+GAMES.drop={i:'🎯',n:'Colour Drop',d:'Line the cans up to match the falling balls.'};
 GAMES.logic={i:'🧩',n:'Logic Puzzle',d:'Use the clues to find the order.'};
 GAMES.towers={i:'🗼',n:'Logic Puzzle Towers',d:'Same clues, but cans stack into towers.'};
-RULES.catch='Coloured balls fall from the top. Slide the can of the same colour underneath each ball to catch it. Catching in a row builds a combo and the balls speed up. Miss three and the game is over.';
+RULES.drop='Coloured balls drift slowly down the lanes. Arrange your cans from left to right in the same colour order as the balls, then hold still. The balls glide into your cans and drop in. Each round is bigger or faster. If a ball reaches the bottom first, you lose a try.';
 RULES.logic='Read the clues and arrange the cans in a row so every clue is true. Each time you hold still, the app shows which clues are right and which are wrong. Positions count from your left. Puzzles come in sets of three rounds and get harder each set, with more cans and trickier clues.';
 RULES.towers='Read the clues and arrange the cans so every clue is true. Cans can be stacked on top of each other: stack them directly, one on top of the other, with no gaps. Sets start with towers two cans high and later allow three. Columns count from your left. Each time you hold still, the app shows which clues are right and which are wrong.';
-const START={copy:()=>startCopy(),memory:()=>startMemory(),catch:()=>startCatch(),logic:()=>startLogic(),towers:()=>startLogic()};
+const START={copy:()=>startCopy(),memory:()=>startMemory(),drop:()=>startDrop(),logic:()=>startLogic(),towers:()=>startLogic()};
 const nm=i=>`${dot(i)}<b>${cname(i)}</b>`;
 function clueHTML(c){
   const q=c.k+1,st=lp&&lp.h>1;
@@ -1922,47 +1918,68 @@ function handleLogic(){
     setBig('Solved!','var(--ok)');setSub('Next puzzle…');beep([[523,.08],[659,.08],[784,.18]]);pT=setTimeout(nextPuzzle,1800);return;}
   setBig(`${n} / ${tot}`,n===tot-1?'var(--warn)':'');setSub('clues satisfied');say(ph('match',n,tot));beep([[300+n*70,.07],[420+n*90,.1]]);buzz(60);
 }
+addEventListener('resize',()=>{if(cfg.mode==='drop'&&C)resizePF();});
 function resizePF(){const c=$('#pf'),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(100,c.clientWidth*d);c.height=Math.max(100,c.clientHeight*d);}
-const RES=()=>cfg.mode==='catch'&&state==='play'?Math.min(cfg.res,720):cfg.res;
-function startCatch(){
-  resizePF();const g=G();C={balls:[],lives:g.lives||Infinity,score:0,combo:0,speed:g.speed,nextAt:performance.now()+2500,last:0,pad:{}};
-  state='play';startTimer();setBig('0');setSub(hearts(C.lives)+'  place your cans!');cancelAnimationFrame(pfRaf);pfRaf=requestAnimationFrame(pfTick);
+const RES=()=>cfg.res;
+function dropOK(order,balls){
+  if(!order)return null;const pos=balls.map(b=>order.indexOf(b.id));
+  for(let i=1;i<pos.length;i++)if(pos[i]<=pos[i-1])return null;return pos;
 }
-function endCatch(why){
+function dropGroup(){
+  const g=G(),n=P(),k=Math.min(n,g.balls+Math.floor((C.group-1)/3));let balls;
+  for(let t=0;t<40;t++){
+    const lanes=shuffle([...Array(n).keys()]).slice(0,k).sort((a,b)=>a-b),cols=shuffle([...Array(n).keys()]).slice(0,k);
+    balls=lanes.map((ln,i)=>({lane:ln,id:cols[i],x:(ln+.5)/n,y:.07+Math.random()*.12,st:'fall',vy:0}));
+    if(!dropOK(lastOrder,balls))break;
+  }
+  C.balls=balls;C.speed=Math.min(.2,g.speed+g.ramp*(C.group-1));C.phase='fall';C.hits=0;renderMeta();
+}
+function startDrop(){
+  resizePF();const g=G();C={score:0,lives:g.lives||Infinity,group:1,phase:'fall',last:0,balls:[]};
+  state='play';startTimer();dropGroup();setBig('0');setSub(hearts(C.lives)+'  match the colour order');cancelAnimationFrame(pfRaf);pfRaf=requestAnimationFrame(pfTick);
+}
+function endDrop(why){
   clearInterval(tInt);state='lost';record(true,C.score);setBig(why==='time'?ph('time'):'Game over','var(--bad)');setSub(`Score ${C.score}`);
   say(why==='time'?ph('time'):ph('tries'));beep([[330,.18],[262,.18],[196,.35,150]]);shake();renderStats();
 }
-function catchSet(found,w){
-  const now=performance.now();
-  for(let i=0;i<P();i++){const m=found.get(i),p=C.pad[i]=C.pad[i]||{x:.5,tx:.5,vis:false,seen:0};
-    if(m){let x=m.cx/w;if(cfg.mirror)x=1-x;if(!p.vis)p.x=x;p.tx=x;p.vis=true;p.seen=now;}else if(now-p.seen>700)p.vis=false;}
+function handleDrop(order){
+  if(state!=='play'||!C||C.phase!=='fall')return;
+  const pos=dropOK(order,C.balls);
+  if(!pos){setSub('Not in the right order yet');beep([[260,.1]]);return;}
+  const yMax=Math.max(...C.balls.map(b=>b.y)),n=C.balls.length;
+  C.gain=n*10+Math.max(0,Math.round(n*10*(1-yMax/.9)));
+  C.balls.forEach((b,i)=>{b.st='glide';b.tx=(pos[i]+.5)/P();b.vy=0;});
+  C.phase='drop';setSub('Locked in!');beep([[600,.06],[800,.08]]);
 }
 function pfTick(t){
-  if(cfg.mode!=='catch'||state!=='play'||!C)return;
+  if(cfg.mode!=='drop'||state!=='play'||!C)return;
   pfRaf=requestAnimationFrame(pfTick);
-  const g=G(),hw=g.width,dt=Math.min(.05,(t-(C.last||t))/1000);C.last=t;
-  const c=$('#pf'),x=c.getContext('2d'),W=c.width,H=c.height;
-  if(t>=C.nextAt){C.balls.push({id:Math.random()*P()|0,x:.1+Math.random()*.8,y:-.05});C.nextAt=t+Math.max(g.gap*.4,g.gap-C.score*6);}
-  C.balls.forEach(b=>b.y+=C.speed*dt);
-  for(let i=0;i<P();i++){const p=C.pad[i];if(p)p.x+=(p.tx-p.x)*.4;}
-  for(const b of C.balls){
-    if(b.done||b.y<.82)continue;
-    const p=C.pad[b.id];
-    if(p&&p.vis&&Math.abs(p.x-b.x)<hw*1.15){b.done=b.hit=true;C.combo++;C.score+=10*C.combo;C.speed=Math.min(.9,C.speed+g.ramp);const k=Math.min(C.combo,10);beep([[500+k*60,.06],[800+k*70,.1]]);}
-    else if(b.y>=.95){b.done=true;C.lives--;C.combo=0;beep([[300,.15,150]]);shake();buzz(120);}
-    else continue;
-    setBig(String(C.score));setSub(hearts(C.lives)+(C.combo>1?`   ×${C.combo}`:''));
-  }
-  C.balls=C.balls.filter(b=>!b.hit&&b.y<1.05);
+  const dt=Math.min(.05,(t-(C.last||t))/1000);C.last=t;
+  const c=$('#pf'),x=c.getContext('2d'),W=c.width,H=c.height,n=P(),FL=.9;
+  if(C.phase==='fall'){
+    C.balls.forEach(b=>b.y+=C.speed*dt);
+    if(C.balls.some(b=>b.y>=FL)){
+      C.lives--;beep([[300,.15,150]]);shake();buzz(120);setBig(String(C.score));
+      if(C.lives<=0){setSub('');endDrop('lives');return;}
+      setSub(hearts(C.lives)+'  Too slow!');C.phase='miss';C.wait=t+1100;
+    }
+  }else if(C.phase==='drop'){
+    let all=true;
+    for(const b of C.balls){
+      if(b.st==='hit')continue;all=false;
+      if(b.st==='glide'){b.x+=(b.tx-b.x)*(1-Math.exp(-dt*10));if(Math.abs(b.tx-b.x)<.004){b.x=b.tx;b.st='fall';b.vy=.5;}}
+      else{b.vy+=3.5*dt;b.y+=b.vy*dt;if(b.y>=FL){b.y=FL;b.st='hit';C.hits++;beep([[520+C.hits*90,.06],[780+C.hits*100,.1]]);}}
+    }
+    if(all){C.score+=C.gain;setBig(String(C.score));setSub(`+${C.gain}   ${hearts(C.lives)}`);buzz(60);C.phase='wait';C.wait=t+1000;}
+  }else if(C.phase==='wait'&&t>=C.wait){C.group++;dropGroup();}
+  else if(C.phase==='miss'&&t>=C.wait){dropGroup();}
   x.clearRect(0,0,W,H);x.strokeStyle='#ff2bd633';x.lineWidth=1;
-  for(let i=1;i<6;i++){x.beginPath();x.moveTo(W*i/6,0);x.lineTo(W*i/6,H);x.stroke();}
-  x.strokeStyle='#18f0ff';x.lineWidth=2;x.beginPath();x.moveTo(0,H*.94);x.lineTo(W,H*.94);x.stroke();
-  for(let i=0;i<P();i++){const p=C.pad[i];if(!p)continue;const col=cfg.colors[i][1];
-    x.globalAlpha=p.vis?.3:.1;x.fillStyle=col;x.fillRect((p.x-hw*1.3)*W,H*.885,hw*2.6*W,H*.07);
-    x.globalAlpha=p.vis?1:.25;x.fillRect((p.x-hw)*W,H*.9,hw*2*W,H*.04);}
-  x.globalAlpha=1;
-  for(const b of C.balls){const col=cfg.colors[b.id][1];x.fillStyle=col;x.globalAlpha=.3;x.beginPath();x.arc(b.x*W,b.y*H,W*.06,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(b.x*W,b.y*H,W*.04,0,7);x.fill();}
-  if(C.lives<=0)endCatch('lives');
+  for(let i=1;i<n;i++){x.beginPath();x.moveTo(W*i/n,0);x.lineTo(W*i/n,H);x.stroke();}
+  x.strokeStyle='#18f0ff';x.lineWidth=2;x.beginPath();x.moveTo(0,H*FL);x.lineTo(W,H*FL);x.stroke();
+  const lw=W/n;
+  for(let i=0;i<n;i++){const id=lastOrder?lastOrder[i]:null;x.globalAlpha=id==null?.18:1;x.fillStyle=id==null?'#888':cfg.colors[id][1];x.fillRect(i*lw+lw*.1,H*(FL+.02),lw*.8,H*.06);}
+  x.globalAlpha=1;const r=Math.min(lw*.32,H*.07);
+  for(const b of C.balls){const col=cfg.colors[b.id][1];x.fillStyle=col;x.globalAlpha=.3;x.beginPath();x.arc(b.x*W,b.y*H,r*1.5,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(b.x*W,b.y*H,r,0,7);x.fill();}
 }
 function updLabels(list,full){
   let cn=null;
@@ -1976,7 +1993,7 @@ function updLabels(list,full){
 }
 function ovLoop(){
   if(!running)return;requestAnimationFrame(ovLoop);
-  const w=ov.width,h=ov.height;octx.clearRect(0,0,w,h);if(cfg.ovl==='off'||(cfg.mode==='catch'&&state==='play'))return;
+  const w=ov.width,h=ov.height;octx.clearRect(0,0,w,h);if(cfg.ovl==='off')return;
   octx.font=`900 ${Math.round(w/16)}px Orbitron,system-ui,sans-serif`;octx.textAlign='center';octx.textBaseline='middle';
   for(const id in LB){
     const b=LB[id],d=DS[id]=DS[id]||{x:b.tx,y:b.ty};d.x+=(b.tx-d.x)*.3;d.y+=(b.ty-d.y)*.3;
