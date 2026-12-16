@@ -176,6 +176,27 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  #tcard{min-height:0;overflow-y:auto;flex:0 1 auto}
  #hcard{flex:1 1 auto;min-height:0;overflow:hidden}
 }
+
+/* v3.9 ready popup + stacks */
+#ready{position:fixed;z-index:55;left:12px;right:12px;bottom:12px}
+#ready .card{margin:0;text-align:center;border:1px solid #18f0ffaa;box-shadow:0 0 30px #18f0ff44;background:#0c0830}
+#rdots{margin:6px 0}
+#rdots .rd{display:inline-block;position:relative;margin:2px 4px;opacity:.35;transition:opacity .2s}
+#rdots .rd .dot{width:34px;height:34px;margin:0}
+#rdots .rd.seen{opacity:1}
+#rdots .rd.seen::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000}
+#rcount{font-family:Orbitron,sans-serif;font-size:20px;color:var(--warn);margin-bottom:6px}
+#cur .stk{display:inline-flex;align-items:flex-end;gap:12px}
+#cur .sc{display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
+#cur .sc .dot{margin:0}
+#cur .sc.top .dot:last-child{box-shadow:0 0 0 2px #ffffffaa}
+@media (orientation:landscape) and (min-width:701px){
+ #ready{left:auto;right:12px;bottom:auto;top:52px;width:calc(45% - 18px)}
+ #s-play[data-mode=towers] #res{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+ #s-play[data-mode=towers] #big{grid-column:1;grid-row:1}
+ #s-play[data-mode=towers] #sub{grid-column:1;grid-row:2}
+ #s-play[data-mode=towers] #cur{grid-column:2;grid-row:1/3;margin:0}
+}
 </style>
 </head>
 <body>
@@ -203,7 +224,7 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <label>Language (voice &amp; feedback)<select data-k="lang"><option value="auto">Phone language (en / fr / es)</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label>
  <label>Camera<select data-k="cam"><option value="user">Front (selfie)</option><option value="environment">Back</option></select></label>
  <label>Detail <select data-k="res" data-n><option value="640">640</option><option value="960">960</option><option value="1280">1280</option></select></label>
- <label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
+ <label>Get-ready countdown (when fewer than 6 cans)<select data-k="ready" data-n><option value="0">Off</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="10">10 s</option></select></label><label>Hold still for <select data-k="hold" data-n><option value="1000">1.0 s</option><option value="1500">1.5 s</option><option value="2500">2.5 s</option></select></label>
  <label>Numbers over cans<select data-k="ovl"><option value="num">Numbers only</option><option value="full">Numbers + outlines</option><option value="off">Off</option></select></label>
  <label>Can height ÷ tag size (stacking)<input type="text" inputmode="decimal" data-k="canh" data-n></label>
  <label class="c"><input type="checkbox" data-k="mirror"> Mirror the camera view</label>
@@ -214,7 +235,7 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
  <div class="col"><button class="pri" id="bPieces">🥫 Game pieces (colours)</button><button id="bStats">Reset all stats</button></div></section>
 <section id="s-pieces" class="scr hidden"><div class="top"><button data-back>←</button><h2>Game pieces</h2></div>
  <div id="pcam"></div><div class="card"><div class="row"><button class="pri" id="btnDetect">📷 Detect colours</button></div><p class="tip" id="detMsg">Line up all 6 cans, tags facing the camera. The app samples the cylinder just above each tag. You can always edit by hand.</p><div class="set" id="colors"></div></div></section>
-<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.8</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
+<section id="s-about" class="scr hidden"><div class="top"><button data-back>←</button><h2>About</h2></div><div class="card mh"><svg class="lg" viewBox="0 0 283 324" style="width:120px"><use href="#logo"/></svg><h1>Match Can</h1><p>Made by <b>PlasticKraken</b> · v3.9</p><p><a id="lMW" target="_blank" rel="noopener">PlasticKraken on MakerWorld</a></p><p id="pModel"><a id="lModel" target="_blank" rel="noopener">Download the 3D models</a></p><p class="tip">MIT licence. Uses js-aruco2 (MIT) and ArUco dictionary data from OpenCV (BSD-3-Clause). Orbitron font by Matt McInerney (SIL Open Font Licence).</p></div></section>
 <section id="s-play" class="scr hidden">
  <div class="top"><button data-back>← Menu</button><h2 id="ptitle"></h2><span id="meta"></span><span id="timer"></span></div>
  <div id="grid">
@@ -227,6 +248,7 @@ h1{font-size:22px}h2{font-size:18px}.mh h1{font-size:26px}
   </div></div>
  <div class="row" id="ctl"><button class="pri" id="btnRand">🎲 New game</button><button class="so" id="btnScan">📷 Scan secret</button><button id="btnCam">Start camera</button><button id="btnNow">Score now</button></div>
 </section>
+<div id="ready" class="hidden"><div class="card"><b>Cans in play</b><div id="rdots"></div><div id="rcount"></div><div class="row"><button class="pri" id="rgo">Start now</button></div></div></div>
 <div id="histPop" class="hidden"><div class="card"><b>Last 10 attempts</b><ol id="histBig"></ol><div class="tip">Tap anywhere to close</div></div></div>
 </main>
 
@@ -1485,7 +1507,7 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 const $=s=>document.querySelector(s);
 const K='matchcan.cfg3',K2='matchcan.stats2';
 const DEF=[['Red','#e53935'],['Orange','#fb8c00'],['Yellow','#fdd835'],['Green','#43a047'],['Blue','#1e88e5'],['Purple','#8e24aa']];
-let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sfx:'full',fx:true,hold:1500,res:960,view:'band',ovl:'num',canh:2.63,colors:DEF.map(c=>c.slice())};
+let cfg={mode:'classic',g:{},cam:'user',mirror:true,flip:true,voice:true,lang:'auto',sfx:'full',fx:true,hold:1500,res:960,view:'band',ovl:'num',canh:2.63,ready:5,colors:DEF.map(c=>c.slice())};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'));}catch(e){}
 let stats={};try{stats=JSON.parse(localStorage.getItem(K2)||'{}');}catch(e){}
 if(stats.logic&&stats.logic.best>4)stats.logic.best=4;
@@ -1566,7 +1588,14 @@ function renderHist(){
   if(m==='hotcold'){const ic={first:'•',warmer:'🔥',colder:'❄️',same:'＝'};$('#hist').innerHTML=hist.length?`<li class="trail">${hist.slice(0,8).map(h=>ic[h.tag]).join(' ')}</li>`:'';}
   else $('#hist').innerHTML=hist.slice(0,mm?4:3).map(histRow).join('');
 }
+function renderStacks(){
+  const L_=lastList||[],{cols}=L_.length?stackCols(L_):{cols:[]};
+  const sg='T'+cols.map(c=>c.m.map(q=>q.id).join('.')).join('|')+'|'+L();if(sg===curSigR)return;curSigR=sg;
+  const el=$('#cur');
+  el.innerHTML=cols.length?`<span class="stk">${cols.map(c=>`<span class="sc${c.m.length>1?' top':''}">${c.m.map(q=>dot(q.id)).join('')}</span>`).join('')}</span>`:'<span class="tip">no cans seen</span>';
+}
 function renderCur(order){
+  if(cfg.mode==='towers'){renderStacks();return;}
   const sg=(order||[]).join(',')+'|'+L();if(sg===curSigR)return;curSigR=sg;
   const el=$('#cur');el.innerHTML=Array.from({length:L()},(_,i)=>order&&order[i]!=null?dot(order[i]):'<i class="dot e"></i>').join('');
   if(cfg.fx&&order){el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit');}
@@ -1590,12 +1619,32 @@ function resetGame(){
   clearInterval(tInt);$('#timer').textContent='';state='idle';secret=null;reveal=false;hist=[];prevE=null;
   setBig('–');setSub('Choose a new game to begin.');renderAll();
 }
+let rdy=null,seenIds=new Set();
+function cancelReady(){if(rdy){clearInterval(rdy.iv);rdy=null;}$('#ready').classList.add('hidden');}
+function updReady(){if(!rdy)return;document.querySelectorAll('#rdots .rd').forEach(e=>e.classList.toggle('seen',seenIds.has(+e.dataset.id)));}
+function finishReady(){if(!rdy)return;const cb=rdy.cb;cancelReady();cb();}
+function askReady(k,cb){
+  const sec=cfg.ready;if(!sec||k>=cfg.colors.length)return false;
+  cancelReady();rdy={left:sec,cb};
+  $('#rdots').innerHTML=Array.from({length:k},(_,i)=>`<span class="rd" data-id="${i}">${dot(i)}</span>`).join('');
+  const show=()=>{$('#rcount').textContent=`Starts in ${rdy.left}`;};show();
+  $('#ready').classList.remove('hidden');updReady();beep([[700,.05]],true);
+  rdy.iv=setInterval(()=>{if(!rdy)return;rdy.left--;if(rdy.left<=0){beep([[1000,.1]]);finishReady();return;}show();beep([[700,.04]],true);},1000);
+  return true;
+}
 function newGame(kind){
-  clearInterval(tInt);hist=[];prevE=null;reveal=false;$('#timer').textContent='';handled=lastOrder?lastOrder.join(''):null;clearTimeout(pT);
-  if(START[cfg.mode]){START[cfg.mode]();renderAll();if(!running)startCam();return;}
-  if(kind==='random'){secret=shuffle([...Array(P()).keys()]).slice(0,L());state='play';startTimer();setBig('Ready');setSub(ph('ready'));say(ph('ready'));beep([[520,.12]]);}
-  else{secret=null;state='secret';setBig('🔒');setSub(ph('show'));say(ph('show'));}
-  renderAll();if(!running)startCam();
+  cancelReady();clearInterval(tInt);hist=[];prevE=null;reveal=false;$('#timer').textContent='';clearTimeout(pT);
+  if(!running)startCam();
+  const k=cfg.mode==='mastermind'?6:isLG(cfg.mode)?SETS()[Math.max(0,Math.min(SETS().length-1,(G().set||1)-1))].n:G().len;
+  const go=()=>{
+    handled=lastOrder?lastOrder.join(''):null;
+    if(START[cfg.mode]){START[cfg.mode]();renderAll();return;}
+    if(kind==='random'){secret=shuffle([...Array(P()).keys()]).slice(0,L());state='play';startTimer();setBig('Ready');setSub(ph('ready'));say(ph('ready'));beep([[520,.12]]);}
+    else{secret=null;state='secret';setBig('🔒');setSub(ph('show'));say(ph('show'));}
+    renderAll();
+  };
+  if(askReady(k,go)){state='ready';secret=null;setBig('Get ready');setSub('Put the cans in play in front of the camera');renderAll();}
+  else go();
 }
 function endGame(win,why){
   clearInterval(tInt);state=win?'won':'lost';reveal=true;
@@ -1685,6 +1734,7 @@ function tick(t){
   lastOrder=order;lastList=list;
   if(curS==='play'&&cfg.view!=='full'&&!detecting)trackBand(list,full,w,h,t);
 
+  seenIds=new Set(list.map(m=>m.id));if(rdy)updReady();
   updLabels(list,full);
 
   const missing=pool===n?[...Array(pool).keys()].filter(i=>!found.has(i)).map(cname):[];
@@ -1860,21 +1910,27 @@ function genPuzzle(n,h,mix){
   for(let i=cl.length-1;i>=0;i--){const t=cl.filter((_,j)=>j!==i);if(all.filter(f=>t.every(c=>holds(c,f))).length===1)cl=t;}
   return{sol,clues:cl};
 }
+function stackCols(list){
+  const dir=cfg.flip?-1:1,a=list.map(m=>({id:m.id,x:dir*m.cx,y:m.cy,s:m.ss})).sort((p,q)=>p.x-q.x);
+  const s=a.reduce((u,m)=>u+m.s,0)/(a.length||1),cols=[];
+  a.forEach(m=>{const c=cols[cols.length-1];if(c&&Math.abs(m.x-c.x)<1.25*s){c.m.push(m);c.x=c.m.reduce((u,q)=>u+q.x,0)/c.m.length;}else cols.push({x:m.x,m:[m]});});
+  cols.forEach(c=>c.m.sort((p,q)=>q.y-p.y));
+  return{cols,s,a};
+}
 function toConfig(list){
   const n=list.length,h=lp?lp.h:1;if(!n)return{err:'No cans seen'};
-  const dir=cfg.flip?-1:1,a=list.map(m=>({id:m.id,x:dir*m.cx,y:m.cy,s:m.ss})).sort((p,q)=>p.x-q.x);
-  const s=a.reduce((u,m)=>u+m.s,0)/n,base=Math.max(...a.map(m=>m.y)),col=[],lv=[],ht=[];
-  const ch=cfg.canh>0?cfg.canh:2.63;a.forEach(m=>{m.lv=Math.round((base-m.y)/(ch*s));});
+  const col=[],lv=[],ht=[],ch=cfg.canh>0?cfg.canh:2.63;
   if(h===1){
+    const dir=cfg.flip?-1:1,a=list.map(m=>({id:m.id,x:dir*m.cx,y:m.cy,s:m.ss})).sort((p,q)=>p.x-q.x);
+    const s=a.reduce((u,m)=>u+m.s,0)/n,base=Math.max(...a.map(m=>m.y));
     if(a.some(m=>base-m.y>.5*ch*s))return{err:'Keep every can on the floor'};
     a.forEach((m,i)=>{col[m.id]=i;lv[m.id]=0;ht[m.id]=1;});return{cf:{col,lv,ht},sig:a.map(m=>m.id).join('')};
   }
-  const cols=[];
-  a.forEach(m=>{const c=cols[cols.length-1];if(c&&Math.abs(m.x-c.x)<1.1*s){c.m.push(m);c.x=c.m.reduce((u,q)=>u+q.x,0)/c.m.length;}else cols.push({x:m.x,m:[m]});});
+  const {cols,s}=stackCols(list);
   for(let ci=0;ci<cols.length;ci++){
-    const m=cols[ci].m.sort((p,q)=>p.lv-q.lv);
+    const m=cols[ci].m;
     if(m.length>h)return{err:`Stacks can be at most ${h} high`};
-    if(m.some((q,j)=>q.lv!==j))return{err:'Stack the cans directly on each other'};
+    for(let j=1;j<m.length;j++)if(m[j-1].y-m[j].y<1.2*s)return{err:'Two cans look too close together – spread them out'};
     m.forEach((q,j)=>{col[q.id]=ci;lv[q.id]=j;ht[q.id]=m.length;});
   }
   return{cf:{col,lv,ht},sig:cols.map(c=>c.m.map(q=>q.id).join('.')).join('|')};
@@ -1899,12 +1955,13 @@ function clueHTML(c){
 function showClues(ok){$('#target').innerHTML=puz.clues.map((c,i)=>`<div class="cl ${ok?(ok[i]?'y':'n'):''}">${ok?(ok[i]?'✔':'✘'):'•'} ${clueHTML(c)}</div>`).join('');}
 function logicSig(list,order){const r=toConfig(list);return r.err?'E'+r.err:r.sig;}
 function nextPuzzle(){
-  const S=SETS()[lp.set];lp.n=S.n;lp.h=S.h;puz=genPuzzle(S.n,S.h,S.mix);hist=[];curSigR='';handled=lastOrder?lastOrder.join(''):null;
+  const S=SETS()[lp.set],chg=S.n!==lp.n;lp.n=S.n;lp.h=S.h;puz=genPuzzle(S.n,S.h,S.mix);hist=[];curSigR='';handled=lastOrder?lastOrder.join(''):null;
   showClues(null);setBig(`Set ${lp.set+1} · ${lp.round+1}/3`);
   setSub(S.h>1?`Stacking allowed: up to ${S.h} high. Stack cans directly on each other.`:`${S.n} cans. Positions count from your left.`);renderAll();
+  if(chg){state='ready';if(!askReady(S.n,()=>{state='play';handled=lastOrder?lastOrder.join(''):null;}))state='play';}
 }
 function startLogic(){
-  lp={set:Math.max(0,Math.min(SETS().length-1,(G().set||1)-1)),round:0,n:4,h:1};state='play';startTimer();nextPuzzle();
+  lp={set:Math.max(0,Math.min(SETS().length-1,(G().set||1)-1)),round:0,n:0,h:1};lp.n=SETS()[lp.set].n;state='play';startTimer();nextPuzzle();
 }
 function handleLogic(){
   if(state!=='play'||!puz)return;
@@ -1984,9 +2041,8 @@ function pfTick(t){
 function updLabels(list,full){
   let cn=null;
   if(full&&cfg.mode==='towers'){
-    cn=[];const cols=[],sa=list.reduce((u,m)=>u+m.ss,0)/list.length;
-    list.forEach((m,i)=>{const c=cols[cols.length-1];if(c&&Math.abs(m.cx-c.x)<1.1*sa){c.m.push(i);c.x=c.m.reduce((u,j)=>u+list[j].cx,0)/c.m.length;}else cols.push({x:m.cx,m:[i]});});
-    cols.forEach((c,ci)=>{const top=c.m.reduce((a,j)=>list[j].cy<list[a].cy?j:a,c.m[0]);c.m.forEach(j=>{cn[j]=j===top?ci+1:null;});});
+    cn=[];const {cols}=stackCols(list),idx={};list.forEach((m,i)=>{idx[m.id]=i;});
+    cols.forEach((c,ci)=>c.m.forEach(q=>{cn[idx[q.id]]=ci+1;}));
   }
   LB={};list.forEach((m,i)=>{LB[m.id]={tx:m.cx,ty:m.cy-m.ss*1.6,pos:full?(cn?cn[i]:i+1):null,all:m.all,col:cfg.colors[m.id][1]};});
   for(const k in DS)if(!LB[k])delete DS[k];
@@ -2001,7 +2057,7 @@ function ovLoop(){
     if(b.pos!=null){octx.save();octx.translate(Math.min(w-w/32,Math.max(w/32,d.x)),Math.max(d.y,w/16*.65));if(cfg.mirror)octx.scale(-1,1);octx.lineWidth=Math.max(4,w/150);octx.strokeStyle='#000';octx.strokeText(b.pos,0,0);octx.fillStyle='#fff';octx.fillText(b.pos,0,0);octx.restore();}
   }
 }
-function exitPlay(){if(isLG(cfg.mode)&&lp&&state==='play'&&(lp.set>0||lp.round>0))record(false,lp.set+1);lp=null;C=null;puz=null;band=null;clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
+function exitPlay(){cancelReady();if(isLG(cfg.mode)&&lp&&state==='play'&&(lp.set>0||lp.round>0))record(false,lp.set+1);lp=null;C=null;puz=null;band=null;clearInterval(tInt);clearTimeout(pT);$('#timer').textContent='';state='idle';secret=null;hist=[];target=null;stopCam();}
 function fillG(){
   if(isLG(cfg.mode)){const sl=SETS().length;$('#gSet').innerHTML=Array.from({length:sl},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');if(G().set>sl){G().set=sl;save();}}
   const mx=cfg.mode==='mastermind'?5:6;
@@ -2019,7 +2075,7 @@ function show(id){
   if(id==='gset')fillG();
   if(id==='pieces'){mountCam('#pcam');buildColors();applyView();}
   if(id==='play'){mountCam('#left');$('#s-play').dataset.mode=cfg.mode;$('#ptitle').textContent=g.n;applyView();renderAll();setBig('–');setSub('');$('#target').innerHTML='';}
-  document.body.classList.toggle('playing',id==='play');$('#histPop').classList.add('hidden');
+  cancelReady();document.body.classList.toggle('playing',id==='play');$('#histPop').classList.add('hidden');
   scrollTo(0,0);
 }
 function go(id){history.pushState({s:id},'');show(id);}
@@ -2051,6 +2107,7 @@ $('#btnDetect').onclick=()=>{detecting=true;detN=0;detAcc={};if(!running)startCa
 $('#lMW').href=MAKERWORLD;$('#pModel').classList.toggle('hidden',!MODEL_URL);$('#lModel').href=MODEL_URL||'#';
 $('#btnRand').onclick=()=>newGame('random');
 $('#hcard').onclick=()=>{if(cfg.mode==='mastermind'&&hist.length){$('#histBig').innerHTML=hist.slice(0,10).map(histRow).join('');$('#histPop').classList.remove('hidden');}};
+$('#rgo').onclick=finishReady;
 $('#histPop').onclick=()=>$('#histPop').classList.add('hidden');
 $('#btnScan').onclick=()=>newGame('scan');
 $('#btnCam').onclick=()=>running?stopCam():startCam();
