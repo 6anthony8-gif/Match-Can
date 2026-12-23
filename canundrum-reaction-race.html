@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Canundrum Reaction Race</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b293b;--text:#f4f7fb;--muted:#aebbd0;--accent:#62d6a7;--red:#ed334b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(100% - 28px,620px);margin:0 auto;padding:24px 0 40px;text-align:center}
+h1{font-size:clamp(27px,6vw,38px);margin:4px 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.panel{background:var(--panel);border:1px solid #34465e;border-radius:18px;padding:20px;margin:14px 0}
+button{border:0;border-radius:12px;padding:15px 20px;font-weight:750;font-size:17px;background:var(--accent);color:#10251e;min-height:52px;width:100%;cursor:pointer}
+button.secondary{background:#33465f;color:var(--text)}
+button:disabled{opacity:.45;cursor:default}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#status{font-weight:650;min-height:28px}
+#role{color:var(--muted);font-size:14px;margin-top:6px}
+#qr{background:white;padding:12px;border-radius:12px;display:inline-block;margin:12px auto}
+#qr img,#qr canvas{display:block}
+#joinUrl{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#arena{min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#circle{width:min(58vw,230px);height:min(58vw,230px);border-radius:50%;background:var(--red);border:7px solid #ff9aa6;box-shadow:0 0 40px #ed334b66;display:none;touch-action:manipulation}
+#circle:active{transform:scale(.97)}
+#result{font-size:22px;font-weight:800;min-height:32px}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.hidden{display:none!important}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;background:#101827;color:white;font-size:16px;margin:8px 0 12px}
+@media(max-width:420px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Reaction Race</h1>
+  <p class="sub">A simple Canundrum multiplayer connection test</p>
+
+  <section class="panel">
+    <div id="status" role="status">Choose Create Game or Join Game.</div>
+    <div id="role"></div>
+  </section>
+
+  <section id="lobby" class="panel">
+    <div class="actions">
+      <button id="create">Create Game</button>
+      <button id="join" class="secondary">Join Game</button>
+    </div>
+    <div id="hostArea" class="hidden">
+      <p>Have the other player scan this QR code with their phone camera.</p>
+      <div id="qr"></div>
+      <div id="joinUrl"></div>
+      <p class="small">Keep this page open while the other player joins.</p>
+    </div>
+    <div id="manualArea" class="hidden">
+      <label for="peerId">Enter the host code if you cannot scan the QR:</label>
+      <input id="peerId" autocomplete="off" autocapitalize="none" placeholder="Host code">
+      <button id="connect" class="secondary">Connect</button>
+    </div>
+  </section>
+
+  <section id="game" class="panel hidden">
+    <div id="arena">
+      <div id="instruction">When both players are ready, the host starts the round.</div>
+      <button id="ready">I'm Ready</button>
+      <button id="start" class="hidden">Start Round</button>
+      <div id="circle" aria-label="Red circle — tap to react"></div>
+      <div id="result"></div>
+    </div>
+    <button id="again" class="secondary hidden">Play Again</button>
+  </section>
+
+  <section class="panel small">
+    <strong>Test note:</strong> This first version uses an internet-based connection broker to help the phones find each other. The reaction messages then travel phone-to-phone where the network permits. Both phones need internet for the initial connection. No router changes or extra hardware are required.
+  </section>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  let peer, conn, isHost = false, connected = false, ready = false, opponentReady = false;
+  let phase = "lobby", revealAt = 0, myReaction = null, opponentReaction = null;
+  let falseStart = false, roundTimer = null, resultTimer = null;
+
+  function status(message){ $("status").textContent = message; }
+  function role(message){ $("role").textContent = message || ""; }
+  function send(data){ if(conn && conn.open) conn.send(data); }
+  function showGame(){ $("lobby").classList.add("hidden"); $("game").classList.remove("hidden"); }
+  function setReadyUI(){
+    $("ready").disabled = ready;
+    $("ready").textContent = ready ? "Ready ✓" : "I'm Ready";
+    if(isHost && connected && ready && opponentReady) $("start").classList.remove("hidden");
+  }
+  function makePeerId(){ return "can-" + Math.random().toString(36).slice(2,10); }
+
+  function createGame(){
+    isHost = true;
+    $("create").disabled = true; $("join").disabled = true;
+    status("Creating your game…");
+    peer = new Peer(makePeerId());
+    peer.on("open", id => {
+      const url = new URL(location.href);
+      url.search = "?join=" + encodeURIComponent(id);
+      url.hash = "";
+      $("hostArea").classList.remove("hidden");
+      $("qr").innerHTML = "";
+      new QRCode($("qr"), {text:url.toString(), width:190, height:190, correctLevel:QRCode.CorrectLevel.M});
+      $("joinUrl").textContent = url.toString();
+      status("Waiting for the other player to scan the QR code.");
+      role("You are Player 1 — host");
+    });
+    peer.on("connection", incoming => {
+      if(conn && conn.open){ incoming.close(); return; }
+      conn = incoming; wireConnection();
+    });
+    peer.on("error", e => status("Connection setup error: " + e.type + ". Please reload and try again."));
+  }
+
+  function joinGame(id){
+    isHost = false;
+    $("create").disabled = true; $("join").disabled = true;
+    $("manualArea").classList.add("hidden");
+    status("Connecting to the host…");
+    role("You are Player 2");
+    peer = new Peer();
+    peer.on("open", () => {
+      conn = peer.connect(id, { reliable:true });
+      wireConnection();
+    });
+    peer.on("error", e => status("Connection setup error: " + e.type + ". Check the code and internet connection."));
+  }
+
+  function wireConnection(){
+    conn.on("open", () => {
+      connected = true;
+      status("Connected! Both phones can communicate.");
+      showGame();
+      $("instruction").textContent = isHost ? "Wait for Player 2, then start the round." : "Tap Ready when you are set. The host will start the round.";
+      send({type:"HELLO"});
+      if(isHost) role("You are Player 1 — host");
+    });
+    conn.on("data", message => {
+      if(!message || !message.type) return;
+      if(message.type === "HELLO" && isHost) send({type:"WELCOME"});
+      if(message.type === "WELCOME") status("Connected! Both phones can communicate.");
+      if(message.type === "READY" && isHost){
+        opponentReady = true;
+        $("instruction").textContent = ready ? "Both players are ready. Start the round when you are set." : "Player 2 is ready. Tap Ready when you are set.";
+        if(ready) $("start").classList.remove("hidden");
+      }
+      if(message.type === "ROUND" && !isHost) beginLocalRound(message.delay);
+      if(message.type === "TAP") receiveOpponentTap(message.time);
+      if(message.type === "FALSE") receiveFalseStart();
+      if(message.type === "RESET") resetRound(false);
+      if(message.type === "RESULT") showFinalResult(message.text);
+    });
+    conn.on("close", () => {
+      connected = false;
+      status("The other phone disconnected. Reload both pages to try again.");
+    });
+    conn.on("error", () => status("The phone connection encountered an error."));
+  }
+
+  function startRound(){
+    if(!connected) return;
+    $("start").classList.add("hidden");
+    ready = false; opponentReady = false; myReaction = null; opponentReaction = null; falseStart = false;
+    phase = "waiting";
+    $("ready").classList.add("hidden");
+    $("again").classList.add("hidden");
+    $("circle").style.display = "none";
+    $("result").textContent = "";
+    $("instruction").textContent = "Wait for the red circle…";
+    const delay = 1800 + Math.floor(Math.random()*2600);
+    send({type:"ROUND", delay});
+    beginLocalRound(delay);
+  }
+
+  function beginLocalRound(delay){
+    clearTimeout(roundTimer); clearTimeout(resultTimer);
+    phase = "waiting"; revealAt = 0; myReaction = null; opponentReaction = null; falseStart = false;
+    $("circle").style.display = "none";
+    $("result").textContent = "";
+    $("instruction").textContent = "Wait for the red circle…";
+    roundTimer = setTimeout(() => {
+      if(phase !== "waiting") return;
+      phase = "live"; revealAt = performance.now();
+      $("circle").style.display = "block";
+      $("instruction").textContent = "TAP THE RED CIRCLE!";
+    }, delay);
+  }
+
+  function tap(){
+    if(phase === "waiting"){
+      falseStart = true; phase = "done";
+      $("circle").style.display = "none";
+      $("result").textContent = "False start!";
+      $("instruction").textContent = "You tapped before the circle appeared.";
+      send({type:"FALSE"});
+      finishIfPossible();
+    } else if(phase === "live"){
+      myReaction = Math.round(performance.now() - revealAt);
+      phase = "done";
+      $("circle").style.display = "none";
+      $("result").textContent = "Your time: " + myReaction + " ms";
+      send({type:"TAP", time:myReaction});
+      finishIfPossible();
+    }
+  }
+
+  function receiveOpponentTap(time){
+    opponentReaction = Number(time);
+    finishIfPossible();
+  }
+  function receiveFalseStart(){
+    opponentReaction = "false";
+    finishIfPossible();
+  }
+  function finishIfPossible(){
+    if(!isHost) return;
+    if(falseStart || opponentReaction === "false"){
+      const text = falseStart && opponentReaction === "false" ? "Both players false-started — tie!" :
+        falseStart ? "Player 2 wins — Player 1 false-started." : "Player 1 wins — Player 2 false-started.";
+      send({type:"RESULT", text}); showFinalResult(text); return;
+    }
+    if(myReaction !== null && opponentReaction !== null){
+      const text = myReaction < opponentReaction ? "Player 1 wins!" :
+        opponentReaction < myReaction ? "Player 2 wins!" : "It's a tie!";
+      const detail = "Player 1: " + myReaction + " ms · Player 2: " + opponentReaction + " ms";
+      send({type:"RESULT", text: text + " " + detail}); showFinalResult(text + " " + detail);
+    }
+  }
+  function showFinalResult(text){
+    phase = "finished";
+    clearTimeout(roundTimer);
+    $("circle").style.display = "none";
+    $("instruction").textContent = "Round complete";
+    $("result").textContent = text;
+    $("again").classList.remove("hidden");
+  }
+  function resetRound(notify=true){
+    clearTimeout(roundTimer); clearTimeout(resultTimer);
+    phase = "lobby"; ready = false; opponentReady = false; myReaction = null; opponentReaction = null; falseStart = false;
+    $("circle").style.display = "none";
+    $("result").textContent = "";
+    $("instruction").textContent = isHost ? "Wait for Player 2, then start the round." : "Tap Ready when you are set. The host will start the round.";
+    $("ready").classList.remove("hidden"); $("ready").disabled = false; $("ready").textContent = "I'm Ready";
+    $("again").classList.add("hidden");
+    if(isHost) $("start").classList.add("hidden");
+    if(notify) send({type:"RESET"});
+  }
+
+  $("create").addEventListener("click", createGame);
+  $("join").addEventListener("click", () => $("manualArea").classList.remove("hidden"));
+  $("connect").addEventListener("click", () => {
+    const id = $("peerId").value.trim();
+    if(id) joinGame(id);
+  });
+  $("ready").addEventListener("click", () => {
+    ready = true; setReadyUI();
+    $("instruction").textContent = "You're ready. Waiting for the host…";
+    send({type:"READY"});
+  });
+  $("start").addEventListener("click", startRound);
+  $("circle").addEventListener("pointerdown", tap);
+  $("again").addEventListener("click", () => {
+    resetRound();
+    if(isHost) $("instruction").textContent = "Wait for Player 2 to get ready.";
+  });
+
+  const joinId = params.get("join");
+  if(joinId){
+    $("lobby").classList.remove("hidden");
+    $("create").classList.add("hidden");
+    $("join").classList.add("hidden");
+    joinGame(joinId);
+  }
+})();
+</script>
+</body>
+</html>
