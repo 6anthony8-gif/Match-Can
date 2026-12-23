@@ -1,2 +1,2 @@
-# Match-Can
+# Canundrum
 Match Can Game
