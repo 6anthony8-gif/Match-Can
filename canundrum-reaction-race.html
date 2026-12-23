@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>Canundrum Reaction Race</title>
+<title>Canundrum Reaction Race - Diagnostics</title>
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#1b293b;--text:#f4f7fb;--muted:#aebbd0;--accent:#62d6a7;--red:#ed334b}
 *{box-sizing:border-box}
@@ -26,6 +26,8 @@ button:disabled{opacity:.45;cursor:default}
 #circle{width:min(58vw,230px);height:min(58vw,230px);border-radius:50%;background:var(--red);border:7px solid #ff9aa6;box-shadow:0 0 40px #ed334b66;display:none;touch-action:manipulation}
 #circle:active{transform:scale(.97)}
 #result{font-size:22px;font-weight:800;min-height:32px}
+#diagnostics{font:12px ui-monospace,monospace;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;border:1px solid #34465e;border-radius:10px;padding:12px;max-height:190px;overflow:auto;margin-top:10px}
+.diagtitle{display:flex;justify-content:space-between;align-items:center;gap:8px}.diagtitle button{width:auto;min-height:36px;padding:7px 10px;font-size:13px}
 .small{font-size:13px;color:var(--muted);line-height:1.45}
 .hidden{display:none!important}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;background:#101827;color:white;font-size:16px;margin:8px 0 12px}
@@ -72,6 +74,11 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
   </section>
 
   <section class="panel small">
+    <div class="diagtitle"><strong>Connection diagnostics</strong><button id="copyLog" class="secondary" type="button">Copy log</button></div>
+    <div id="diagnostics">Waiting for you to create or join a game.</div>
+  </section>
+
+  <section class="panel small">
     <strong>Test note:</strong> This first version uses an internet-based connection broker to help the phones find each other. The reaction messages then travel phone-to-phone where the network permits. Both phones need internet for the initial connection. No router changes or extra hardware are required.
   </section>
 </main>
@@ -84,6 +91,17 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
   const params = new URLSearchParams(location.search);
   let peer, conn, isHost = false, connected = false, ready = false, opponentReady = false;
   let phase = "lobby", revealAt = 0, myReaction = null, opponentReaction = null;
+  let connectTimer = null;
+  const logLines = [];
+  function log(message){
+    const stamp = new Date().toLocaleTimeString();
+    logLines.push(`[${stamp}] ${message}`);
+    while(logLines.length > 18) logLines.shift();
+    $("diagnostics").textContent = logLines.join("\n");
+    $("diagnostics").scrollTop = $("diagnostics").scrollHeight;
+  }
+  function describeError(e){ return [e.type || "unknown", e.message || "", e].filter(Boolean).slice(0,2).join(": "); }
+  function peerOptions(){ return {debug: 2, secure: true, host: "0.peerjs.com", port: 443, path: "/"}; }
   let falseStart = false, roundTimer = null, resultTimer = null;
 
   function status(message){ $("status").textContent = message; }
@@ -101,7 +119,9 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
     isHost = true;
     $("create").disabled = true; $("join").disabled = true;
     status("Creating your game…");
-    peer = new Peer(makePeerId());
+    log("Creating host PeerJS connection; signalling server: 0.peerjs.com:443");
+    peer = new Peer(makePeerId(), peerOptions());
+    peer.on("open", id => log("Host registered with signalling server. ID: " + id));
     peer.on("open", id => {
       const url = new URL(location.href);
       url.search = "?join=" + encodeURIComponent(id);
@@ -114,10 +134,13 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
       role("You are Player 1 — host");
     });
     peer.on("connection", incoming => {
-      if(conn && conn.open){ incoming.close(); return; }
+      log("Incoming connection request from " + incoming.peer);
+      if(conn && conn.open){ log("Rejected an extra connection: one player is already connected."); incoming.close(); return; }
       conn = incoming; wireConnection();
     });
-    peer.on("error", e => status("Connection setup error: " + e.type + ". Please reload and try again."));
+    peer.on("disconnected", () => { log("PeerJS disconnected from signalling server."); status("Signalling server disconnected. Trying to reconnect…"); });
+    peer.on("close", () => log("PeerJS object closed."));
+    peer.on("error", e => { log("HOST PEER ERROR: " + describeError(e)); status("Host connection error: " + (e.type || e.message || "unknown error")); });
   }
 
   function joinGame(id){
@@ -126,17 +149,34 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
     $("manualArea").classList.add("hidden");
     status("Connecting to the host…");
     role("You are Player 2");
-    peer = new Peer();
-    peer.on("open", () => {
-      conn = peer.connect(id, { reliable:true });
+    log("Joining host ID: " + id);
+    log("Registering this phone with PeerJS signalling server 0.peerjs.com:443…");
+    peer = new Peer(undefined, peerOptions());
+    peer.on("open", myId => {
+      log("Phone registered with signalling server. My temporary ID: " + myId);
+      status("Registered. Requesting connection to the host…");
+      conn = peer.connect(id, { reliable:true, serialization:"json" });
+      log("Connection request sent to host " + id + ". Waiting for data channel…");
       wireConnection();
+      clearTimeout(connectTimer);
+      connectTimer = setTimeout(() => {
+        if(!connected) {
+          log("TIMEOUT: no data connection after 20 seconds.");
+          status("Still connecting after 20 seconds. See Connection diagnostics below.");
+        }
+      }, 20000);
     });
-    peer.on("error", e => status("Connection setup error: " + e.type + ". Check the code and internet connection."));
+    peer.on("disconnected", () => { log("Phone disconnected from signalling server."); status("Signalling server disconnected. Check internet access."); });
+    peer.on("close", () => log("Phone PeerJS object closed."));
+    peer.on("error", e => { log("PHONE PEER ERROR: " + describeError(e)); status("Phone connection error: " + (e.type || e.message || "unknown error")); });
   }
 
   function wireConnection(){
+    log("DataConnection created. Remote peer: " + (conn.peer || "unknown") + ". Waiting for open event…");
     conn.on("open", () => {
+      clearTimeout(connectTimer);
       connected = true;
+      log("SUCCESS: PeerJS data connection opened.");
       status("Connected! Both phones can communicate.");
       showGame();
       $("instruction").textContent = isHost ? "Wait for Player 2, then start the round." : "Tap Ready when you are set. The host will start the round.";
@@ -144,6 +184,7 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
       if(isHost) role("You are Player 1 — host");
     });
     conn.on("data", message => {
+      log("Received game message: " + (message && message.type ? message.type : "unknown"));
       if(!message || !message.type) return;
       if(message.type === "HELLO" && isHost) send({type:"WELCOME"});
       if(message.type === "WELCOME") status("Connected! Both phones can communicate.");
@@ -159,10 +200,23 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
       if(message.type === "RESULT") showFinalResult(message.text);
     });
     conn.on("close", () => {
+      log("Data connection closed by remote peer or network.");
       connected = false;
       status("The other phone disconnected. Reload both pages to try again.");
     });
-    conn.on("error", () => status("The phone connection encountered an error."));
+    conn.on("error", e => { log("DATA CONNECTION ERROR: " + describeError(e)); status("The phone connection encountered an error. See diagnostics."); });
+    const watchIce = () => {
+      const pc = conn.peerConnection;
+      if(!pc || pc.__canundrumWatched) return;
+      pc.__canundrumWatched = true;
+      log("WebRTC peer connection created. ICE gathering: " + pc.iceGatheringState);
+      pc.addEventListener("iceconnectionstatechange", () => log("ICE connection state: " + pc.iceConnectionState));
+      pc.addEventListener("connectionstatechange", () => log("WebRTC connection state: " + pc.connectionState));
+      pc.addEventListener("icegatheringstatechange", () => log("ICE gathering state: " + pc.iceGatheringState));
+    };
+    watchIce();
+    const watchTimer = setInterval(() => { if(conn && conn.peerConnection){ watchIce(); clearInterval(watchTimer); } }, 250);
+    setTimeout(() => clearInterval(watchTimer), 10000);
   }
 
   function startRound(){
@@ -254,6 +308,16 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #52647c;backgr
     if(notify) send({type:"RESET"});
   }
 
+  $("copyLog").addEventListener("click", async () => {
+    const content = logLines.join("\n") || "No diagnostic events yet.";
+    try { await navigator.clipboard.writeText(content); status("Diagnostic log copied. You can paste it into ChatGPT."); }
+    catch(e) { status("Copy unavailable. Select and copy the diagnostic text manually."); }
+  });
+  window.addEventListener("error", e => log("PAGE ERROR: " + e.message));
+  window.addEventListener("unhandledrejection", e => log("UNHANDLED PROMISE: " + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));
+  if(typeof Peer === "undefined") { status("PeerJS library did not load. Check the connection and reload."); log("FATAL: PeerJS library missing. CDN script failed to load."); }
+  else log("PeerJS library loaded successfully.");
+  if(typeof QRCode === "undefined") log("WARNING: QR code library did not load; manual join link may still work.");
   $("create").addEventListener("click", createGame);
   $("join").addEventListener("click", () => $("manualArea").classList.remove("hidden"));
   $("connect").addEventListener("click", () => {
